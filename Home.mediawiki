@@ -4,14 +4,14 @@ WEC-Sim (<u>W</u>ave <u>E</u>nergy <u>C</u>onverter <u>Sim</u>ulator) is an open
 
 =Getting Started=
 
-=Developers=
+=Principle Developers=
 * Yi-Hsiang Yu (NREL)
 * Michael Lawson (NREL)
 * Kelley Ruehl (SNL)
 * Carlos Michelen (SNL)
 * Nathan Tom (NREL)
 
-==Contributors==
+=Contributors=
 * Adam Nelessen (Georgia Tech)
 * Sam Kanner (University of California at Berkeley)
 * Chris McComb (Carnegie Mellon University)
