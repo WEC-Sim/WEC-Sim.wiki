@@ -4,7 +4,7 @@ WEC-Sim (<u>W</u>ave <u>E</u>nergy <u>C</u>onverter <u>Sim</u>ulator) is an open
 WEC-Sim is implemented in [http://www.mathworks.com/products/matlab/ MATLAB] and running the code requires that you install MATLAB, the MATLAB toolboxes presented in Table , and the WEC-Sim source code. WEC-Sim was developed in MATLAB R2014a and we recommend using this MATLAB version.
 
 {| class="wikitable"
-|+'''table centered'''
+|+MATLAB software required to run WEC-Sim.
 |-
 ! Matlab Package
 ! Recommended Version
