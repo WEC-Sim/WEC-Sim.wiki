@@ -1,7 +1,7 @@
 WEC-Sim (<u>W</u>ave <u>E</u>nergy <u>C</u>onverter <u>Sim</u>ulator) is an open-source wave energy converter (WEC) simulation tool. The code is developed in MATLAB/SIMULINK using the multi-body dynamics solver SimMechanics. WEC-Sim has the ability to model devices that are comprised of rigid bodies, power-take-off systems, and mooring systems. Simulations are performed in the time-domain by solving the governing WEC equations of motion in 6 degrees-of-freedom as described in the WEC-Sim Theory Manual. The WEC-Sim project is funded by the U.S. Department of Energy’s Wind and Water Power Technologies Office and the code development effort is a collaboration between the [http://www.nrel.gov/ National Renewable Energy Laboratory (NREL)] and [http://www.sandia.gov/ Sandia National Laboratories (SNL)].
 
-=Downloading and Installing=
-WEC-Sim is implemented in [http://www.mathworks.com/products/matlab/ MATLAB] and running the code requires that you install MATLAB, the MATLAB toolboxes presented in Table , and the WEC-Sim source code. WEC-Sim was developed in MATLAB R2014a and we recommend using this MATLAB version.
+=Getting Started=
+WEC-Sim is implemented in [http://www.mathworks.com/products/matlab/ MATLAB] and running the code requires that you install MATLAB, the MATLAB toolboxes presented in the Table below, and the WEC-Sim source code. WEC-Sim was developed in MATLAB R2014a and we recommend using this MATLAB version.
 
 {| class="wikitable"
 |+MATLAB software required to run WEC-Sim.
@@ -21,9 +21,9 @@ WEC-Sim is implemented in [http://www.mathworks.com/products/matlab/ MATLAB] and
 | Simscape
 | R2014a Version 3.11
 |}
-<xr id="tab:codesNeeded" />
 
-=Getting Started=
+==Downloading and Installing WEC-Sim==
+Download and install MATLAB and the MATLAB toolboxes presented in Table 3.1. Ensure you have the required toolboxes installed by running the <code>ver</code> command from the MATLAB Command Window. Consult the [http://www.mathworks.com MathWorks website] for more information on performing this step.
 
 =Principle Developers=
 * Yi-Hsiang Yu (NREL)
