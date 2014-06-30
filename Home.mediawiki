@@ -20,7 +20,7 @@ WEC-Sim is implemented in [http://www.mathworks.com/products/matlab/ MATLAB] and
 |-
 | Simscape
 | R2014a Version 3.11
-|}
+|}<xr id="tab:codesNeeded" />
 
 =Getting Started=
 
