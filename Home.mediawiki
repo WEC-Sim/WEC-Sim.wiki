@@ -3,6 +3,8 @@ WEC-Sim (<u>W</u>ave <u>E</u>nergy <u>C</u>onverter <u>Sim</u>ulator) is an open
 
 =Downloading and Installing=
 
+=Getting Started=
+
 =Principal Developers:=
 * Yi-Hsiang Yu (NREL)
 * Michael Lawson (NREL)
