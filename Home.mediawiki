@@ -30,6 +30,8 @@ Download WEC-Sim from the [http://en.openei.org/wiki/WEC-Sim/ OpenEI website].
 ===Step 3===
 Open the <code>wecSimStartup.m</code> file that is located in the functions folder within the WEC-Sim source code directory (referred to as <code>wecSimSource</code> in this document). Copy the code in the <code>wecSimStartup.m</code> le and past it into the startup.m le within the [http://www.mathworks.com/help/matlab/matlab_env/matlab-startup-folder.html MATLAB Startup Folder]. Set the <code>wecSimPath</code> variable to the location of the <code>wecSimSource</code> folder on your computer. Close MATLAB, restart the code, and then run the <code>path</code> command from the MATLAB
 Command Window to verify that that the directories listed in <code>wecsim-path-setup.m</code> are in the [http://www.mathworks.com/help/matlab/search-path.html MATLAB Search Path].
+===Step 4===
+Open the Simulink Library Browser by typing <code>simulink</code> from the MATLAB Command Window. Once the Simulink Library Browser opens, select 'View'-->'Refresh Tree View'. At this point, you should be able to expand the WEC-Sim menu in the Libraries pane to view the WEC-Sim Body, Constraints, PTOs, and Frame blocks. The function of these blocks will be explained in XXXYYYZZ section. From now on every time you open Simulink in the WECSim Library Browser the WEC-Sim Body Elements, Constraints, PTOs, and Frames blocks will be available. For more help using and modifying library blocks refer to the [http://www.mathworks.com/help/simulink/ Simulink Documentation].
 
 =Principle Developers=
 * Yi-Hsiang Yu (NREL)
