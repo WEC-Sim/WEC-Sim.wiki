@@ -23,7 +23,13 @@ WEC-Sim is implemented in [http://www.mathworks.com/products/matlab/ MATLAB] and
 |}
 
 ==Downloading and Installing WEC-Sim==
-Download and install MATLAB and the MATLAB toolboxes presented in Table 3.1. Ensure you have the required toolboxes installed by running the <code>ver</code> command from the MATLAB Command Window. Consult the [http://www.mathworks.com MathWorks website] for more information on performing this step.
+===Step 1===
+Download and install MATLAB and the MATLAB toolboxes presented in the previous section. Ensure you have the required toolboxes installed by running the <code>ver</code> command from the [http://www.mathworks.com/help/matlab/matlab_env/enter-statements-in-command-window.html MATLAB Command Window]. Consult the [http://www.mathworks.com MathWorks website] for more information on performing this step.
+===Step 2===
+Download WEC-Sim from the [http://en.openei.org/wiki/WEC-Sim/ OpenEI website].
+===Step 3===
+Open the <code>wecSimStartup.m</code> file that is located in the functions folder within the WEC-Sim source code directory (referred to as <code>wecSimSource</code> in this document). Copy the code in the <code>wecSimStartup.m</code> le and past it into the startup.m le within the [http://www.mathworks.com/help/matlab/matlab_env/matlab-startup-folder.html MATLAB Startup Folder]. Set the <code>wecSimPath</code> variable to the location of the <code>wecSimSource</code> folder on your computer. Close MATLAB, restart the code, and then run the <code>path</code> command from the MATLAB
+Command Window to verify that that the directories listed in <code>wecsim-path-setup.m</code> are in the [http://www.mathworks.com/help/matlab/search-path.html MATLAB Search Path].
 
 =Principle Developers=
 * Yi-Hsiang Yu (NREL)
