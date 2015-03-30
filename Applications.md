@@ -2,6 +2,8 @@
 
 In this section, we describes how to use WEC-Sim to model two different WECs.  The first application models a two-body point absorber WEC and the second application models an OSWEC. The files corresponding to these two examples are included in the *Applications* directory.
 
+# 0 - Hydrodynamic Data Pre-Processing
+
 ## 1 - Reference Model 3 Two-Body Point Absorber
 
 ### 1.1 - Geometry Definition
