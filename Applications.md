@@ -60,7 +60,7 @@ As the second application of the WEC-Sim code, the oscillating surge WEC (OSWEC)
 
 ![](https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_MassProps.JPG)
 
-### 2.2 - Modeling OSWEC in WEC-Sim}
+### 2.2 - Modeling OSWEC in WEC-Sim
 In this section, we provide a step by step tutorial on how to set up and run the OSWEC simulation in WEC-Sim. 
 
 All WEC-Sim models consist of a input file (*wecSimInputFile.m*), and a Simulink model file (*OSWEC.slx*). The BEM hydrodynamic results were also pregenerated using WAMIT. The WAMIT output file corresponds to the *oswec.out* file, contained in the wamit subfolder. In addition, the user needs to specify the 3-D geometry file in the form of a *\<WEC model name\>.stl* file about the center of gravity for the WEC-Sim visualizations. For the OSWEC run consisting of a flap and a base, these files correspond to the *flap.stl* and *base.stl* files, respectively, which are located in the geometry subfolder.
