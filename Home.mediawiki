@@ -33,7 +33,7 @@ Command Window to verify that that the directories listed in <code>wecsim-path-s
 ===Step 4: Add the WEC-Sim Blocks to the Simulink Library Browser===
 Open the Simulink Library Browser by typing <code>simulink</code> from the MATLAB Command Window. Once the Simulink Library Browser opens, select 'View'-->'Refresh Tree View'. At this point, you should be able to expand the WEC-Sim menu in the Libraries pane to view the WEC-Sim Body, Constraints, PTOs, and Frame blocks. The function of these blocks will be explained in XXXYYYZZ section. From now on every time you open Simulink in the WECSim Library Browser the WEC-Sim Body Elements, Constraints, PTOs, and Frames blocks will be available. For more help using and modifying library blocks refer to the [http://www.mathworks.com/help/simulink/ Simulink Documentation].
 
-=Principle Developers=
+=Principal Developers=
 * Yi-Hsiang Yu (NREL)
 * Michael Lawson (NREL)
 * Kelley Ruehl (SNL)
