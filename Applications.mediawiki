@@ -19,10 +19,10 @@ In this section,  we provide a step by step tutorial on how to set up and run th
 
 All WEC-Sim models consist of a input file (*wecSimInputFile.m*), and a Simulink model file (*RM3.slx*). To run the WEC-Sim simulation, the user needs to provide results from the frequency-domain BEM solver, to populate the WEC-Sim hydrodynamic coefficients. The BEM hydrodynamic results were pregenerated using WAMIT. The WAMIT output file corresponds to the *buoywamit.out* file, contained in the hydroData subfolder. Note that all the hydrodynamic coefficients MUST be output at the center of gravity. In addition, the user needs to specify the 3-D geometry file in the form of a *\<STL file name\>.stl* file with the origin of the coordinate system at the center of gravity for the WEC-Sim visualizations. For the RM3 run consisting of a buoy and a spar plate, these files correspond to the *float.stl* and *plate.stl* files, respectively, which are located in the geometry subfolder.
 
-**_RM3 Simulink Model File_**
+*_RM3 Simulink Model File_*
 The first step to initiate a WEC-Sim simulation is to create the Simulink model file by dragging and dropping blocks from the WEC-Sim library into the *<WEC model name>.slx* file. 
 
-**Step 1:** Place two *Rigid Body* blocks from the WEC-Sim library in the Simulink model file, one for each RM3 rigid body, as shown in the figure below. 
+*Step 1:* Place two *Rigid Body* blocks from the WEC-Sim library in the Simulink model file, one for each RM3 rigid body, as shown in the figure below. 
 
 ![](https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_WECSim_Body.jpg)
 
