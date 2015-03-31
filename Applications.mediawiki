@@ -49,7 +49,7 @@ In this section, we define the WEC-Sim MATLAB input file for the RM3 model. Each
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3wecSimInputFile.jpg]]
 
 ====RM3 WEC-Sim Simulation====
-Once the WEC-Sim Simulink model is set up and the RM3 properties are defined in the MATLAB input file, the user can then run the RM3 model in WEC-Sim.  The figure below shows the final RM3 Simulink model and the WEC-Sim GUI during the simulation. For more information on using WEC-Sim to model the RM3 device, refer to \cite{kelley_ruehl_preliminary_2014} and \cite{y._yu_development_2014}.
+Once the WEC-Sim Simulink model is set up and the RM3 properties are defined in the MATLAB input file, the user can then run the RM3 model in WEC-Sim.  The figure below shows the final RM3 Simulink model and the WEC-Sim GUI during the simulation. For more information on using WEC-Sim to model the RM3 device, refer to <ref>kelley_ruehl_preliminary_2014</ref> and <ref>y._yu_development_2014</ref>.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_WECSim_GUI.JPG]]
 
@@ -102,5 +102,3 @@ Once the WEC-Sim Simulink model is set up and the OSWEC properties are defined i
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_WECSim_GUI.JPG]]
 
-=References
-<references />
