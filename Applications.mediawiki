@@ -102,3 +102,5 @@ Once the WEC-Sim Simulink model is set up and the OSWEC properties are defined i
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_WECSim_GUI.JPG]]
 
+=References
+<references />
