@@ -2,7 +2,7 @@ In this section, we describes how to use WEC-Sim to model two different WECs.  T
 
 =1 - Hydrodynamic Data Pre-Processing=
 
-=2 - Sample Runs==
+=2 - Sample Runs=
 
 ==2.1 Reference Model 3 Two-Body Point Absorber==
 
