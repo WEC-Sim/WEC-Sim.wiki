@@ -7,9 +7,9 @@ In this section, we describes how to use WEC-Sim to model two different WECs.  T
 ==2.1 RM3 Two-Body Point Absorber==
 
 ===Geometry Definition===
-As the first application of the WEC-Sim code, We selected the Reference Model 3 (RM3) two-body point absorber design. Although the WEC is free to move in all 6DOF in response to wave motion, power is captured in the relative heave direction. The RM3 device was selected only  because the design has already been well characterized both numerically and experimentally as a result of the DOE-funded Reference Model Project, more information on this project available at [http://energy.sandia.gov/rmp](http://energy.sandia.gov/rm). In addition, the device has relatively simple operating principles and is representative of what WEC industry is currently pursuing. RM3 is a simple two-body point absorber, consisting of a float and a reaction plate. The full-scale dimensions of the RM3 and its mass properties are are shown in the figure and table below.
+As the first application of the WEC-Sim code, We selected the Reference Model 3 (RM3) two-body point absorber design. Although the WEC is free to move in all 6DOF in response to wave motion, power is captured in the relative heave direction. The RM3 device was selected only  because the design has already been well characterized both numerically and experimentally as a result of the DOE-funded Reference Model Project, more information on this project available at [http://energy.sandia.gov/rmp]. In addition, the device has relatively simple operating principles and is representative of what WEC industry is currently pursuing. RM3 is a simple two-body point absorber, consisting of a float and a reaction plate. The full-scale dimensions of the RM3 and its mass properties are are shown in the figure and table below.
 
-
+[[File:https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_Geom.jpg]]
 ![](https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_Geom.jpg)
 
 ![](https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_MassProps.jpg)
@@ -19,7 +19,7 @@ In this section,  we provide a step by step tutorial on how to set up and run th
 
 All WEC-Sim models consist of a input file (*wecSimInputFile.m*), and a Simulink model file (*RM3.slx*). To run the WEC-Sim simulation, the user needs to provide results from the frequency-domain BEM solver, to populate the WEC-Sim hydrodynamic coefficients. The BEM hydrodynamic results were pregenerated using WAMIT. The WAMIT output file corresponds to the *buoywamit.out* file, contained in the hydroData subfolder. Note that all the hydrodynamic coefficients MUST be output at the center of gravity. In addition, the user needs to specify the 3-D geometry file in the form of a *\<STL file name\>.stl* file with the origin of the coordinate system at the center of gravity for the WEC-Sim visualizations. For the RM3 run consisting of a buoy and a spar plate, these files correspond to the *float.stl* and *plate.stl* files, respectively, which are located in the geometry subfolder.
 
-*_RM3 Simulink Model File_*
+*_RM3 Simulink Model File
 The first step to initiate a WEC-Sim simulation is to create the Simulink model file by dragging and dropping blocks from the WEC-Sim library into the *<WEC model name>.slx* file. 
 
 *Step 1:* Place two *Rigid Body* blocks from the WEC-Sim library in the Simulink model file, one for each RM3 rigid body, as shown in the figure below. 
