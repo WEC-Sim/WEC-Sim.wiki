@@ -65,12 +65,12 @@ As the second application of the WEC-Sim code, the oscillating surge WEC (OSWEC)
 ===2.2.2 Modeling OSWEC in WEC-Sim===
 In this section, we provide a step by step tutorial on how to set up and run the OSWEC simulation in WEC-Sim. 
 
-All WEC-Sim models consist of a input file (*wecSimInputFile.m*), and a Simulink model file (*OSWEC.slx*). The BEM hydrodynamic results were also pregenerated using WAMIT. The WAMIT output file corresponds to the *oswec.out* file, contained in the wamit subfolder. In addition, the user needs to specify the 3-D geometry file in the form of a *\<WEC model name\>.stl* file about the center of gravity for the WEC-Sim visualizations. For the OSWEC run consisting of a flap and a base, these files correspond to the *flap.stl* and *base.stl* files, respectively, which are located in the geometry subfolder.
+All WEC-Sim models consist of a input file (<code>wecSimInputFile.m</code>), and a Simulink model file (<code>OSWEC.slx</code>). The BEM hydrodynamic results were also pregenerated using WAMIT. The WAMIT output file corresponds to the <code>oswec.out</code> file, contained in the wamit subfolder. In addition, the user needs to specify the 3-D geometry file in the form of a <code><WEC model name>.stl</code> file about the center of gravity for the WEC-Sim visualizations. For the OSWEC run consisting of a flap and a base, these files correspond to the <code>flap.stl</code> and <code>base.stl</code> files, respectively, which are located in the geometry subfolder.
 
 ====OSWEC Simulink Model File====
 The first step to set up a WEC-Sim simulation is to populate the Simulink model file by dragging and dropping blocks from the WEC-Sim library into the </code><WEC model name>.slx</code> file. 
 
-*Step 1: Place two *Rigid Body* blocks from the WEC-Sim library in the Simulink model file, one for each OSWEC rigid body, as shown in the figure below. 
+*Step 1: Place two <code>Rigid Body</code> blocks from the WEC-Sim library in the Simulink model file, one for each OSWEC rigid body, as shown in the figure below. 
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_WECSim_Body.jpg]]
 
@@ -78,17 +78,17 @@ The first step to set up a WEC-Sim simulation is to populate the Simulink model 
 *Step 2: Double click on the body block, and rename the instances of the body. The first body should be titled body(1), and the second body should be titled body(2). Additional properties of these body blocks are defined in the OSWEC MATLAB input file.
 <br>
 
-*Step 3: Place the *Global Reference* block from the WEC-Sim library in the Simulink model file, as shown in the figure below. The global reference frame acts as the base to which all other bodies are linked through joints or constraints.
+*Step 3: Place the <code>Global Reference</code> block from the WEC-Sim library in the Simulink model file, as shown in the figure below. The global reference frame acts as the base to which all other bodies are linked through joints or constraints.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_WECSim_GlobalRef.jpg]]
 
 <br>
-*Step 4: Place a *Fixed* constraint block to connect the base to the seafloor. This is done because the OSWEC base is fixed relative to the global reference frame. Step 4 and 5 connections are shown in the figure below.
+*Step 4: Place a <code>Fixed constraint</code> block to connect the base to the seafloor. This is done because the OSWEC base is fixed relative to the global reference frame. Step 4 and 5 connections are shown in the figure below.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_WECSim.JPG]]
 
 <br>
-*Step 5: Place a *Rotational PTO* block to connect the base to the flap. This is done because the flap is restricted to pitch motion relative to the base.  For the OSWEC simulation, the *Rotational PTO* is used to model the WEC's PTO as a linear rotary damper. The input parameters are defined in the OSWEC MATLAB input file. 
+*Step 5: Place a <code>Rotational PTO</code> block to connect the base to the flap. This is done because the flap is restricted to pitch motion relative to the base.  For the OSWEC simulation, the *Rotational PTO* is used to model the WEC's PTO as a linear rotary damper. The input parameters are defined in the OSWEC MATLAB input file. 
 
 When setting up a WEC-Sim model, it is important to note the base and follower frames. For example, for the constraint between the base and the seabed, the seabed should be defined as the base because it is the Global Reference Frame.
 
@@ -101,4 +101,3 @@ In this section, the WEC-Sim MATLAB input file, <code>wecSimInputFile.m</code>, 
 Once the WEC-Sim Simulink model is set up and the OSWEC properties are defined in the MATLAB input file, the user can then run the OSWEC model in WEC-Sim.  The figure below shows the final OSWEC Simulink model and the WEC-Sim GUI showing the OSWEC during the simulation. For more information on using WEC-Sim to model the OSWEC device, refer to <ref>y._yu_development_2014</ref> and <ref>y._yu_design_2014</ref>.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_WECSim_GUI.JPG]]
-
