@@ -95,7 +95,7 @@ When setting up a WEC-Sim model, it is important to note the base and follower f
 ====OSWEC MATLAB Input File====
 In this section, the WEC-Sim MATLAB input file, <code>wecSimInputFile.m</code>, for the OSWEC model is defined. Each of the lines are commented to explain the purpose of the defined parameters. For the OSWEC model, the user must define the simulation parameters, body properties, PTO, and constraint definitions. Each of the specified parameters for OSWEC are defined below.
 
-[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWECwecSimInputFile.jpg]]
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWECwecSimInputFile.m]]
 
 ====OSWEC WEC-Sim Simulation====
 Once the WEC-Sim Simulink model is set up and the OSWEC properties are defined in the MATLAB input file, the user can then run the OSWEC model in WEC-Sim.  The figure below shows the final OSWEC Simulink model and the WEC-Sim GUI showing the OSWEC during the simulation. For more information on using WEC-Sim to model the OSWEC device, refer to <ref>y._yu_development_2014</ref> and <ref>y._yu_design_2014</ref>.
