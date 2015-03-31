@@ -26,7 +26,7 @@ The first step to initiate a WEC-Sim simulation is to create the Simulink model 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_WECSim_Body.jpg]]
 
 *Step 2: Double click on the *Rigid Body* block, and rename the instances of the body. The first body should be titled *body(1)*, and the second body should be titled *body(2)*. Additional properties of these body blocks are defined in the following RM3 MATLAB input file.
-
+<br>
 
 *Step 3:* Place the *Global Reference Frame* from the WEC-Sim library in the Simulink model file, as shown in the figure below. The global reference frame acts as the seabed to which all other bodies are linked through joints or constraints.
 
