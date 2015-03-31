@@ -29,17 +29,17 @@ The first step to initiate a WEC-Sim simulation is to create the Simulink model 
 *Step 2: Double click on the <code>Rigid Body</code> block, and rename the instances of the body. The first body should be titled 'body(1)', and the second body should be titled 'body(2)'. Additional properties of these body blocks are defined in the following RM3 MATLAB input file.
 <br>
 
-*Step 3:* Place the <code>Global Reference Frame</code> from the WEC-Sim library in the Simulink model file, as shown in the figure below. The global reference frame acts as the seabed to which all other bodies are linked through joints or constraints.
+*Step 3: Place the <code>Global Reference Frame</code> from the WEC-Sim library in the Simulink model file, as shown in the figure below. The global reference frame acts as the seabed to which all other bodies are linked through joints or constraints.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_WECSim_GlobalRef.jpg]]
 
 <br>
-*Step 4:* Use the <code>Floating constraint</code> block to connect the plate to the seabed. This is done because the RM3 is free to move relative to the global reference frame. Step 4 and 5 connections are shown in the figure below. 
+*Step 4: Use the <code>Floating constraint</code> block to connect the plate to the seabed. This is done because the RM3 is free to move relative to the global reference frame. Step 4 and 5 connections are shown in the figure below. 
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_WECSim.JPG]]
 
 <br>
-*Step 5:* Place a <code>Translational PTO (Local Z)</code> block to connect the float to the spar. This is necessary because the float is restricted to heave motion relative to the plate. For the RM3 simulation, the translational PTO block is used to model the WEC's PTO as a linear damper. The parameters are defined in the RM3 MATLAB input file.
+*Step 5: Place a <code>Translational PTO (Local Z)</code> block to connect the float to the spar. This is necessary because the float is restricted to heave motion relative to the plate. For the RM3 simulation, the translational PTO block is used to model the WEC's PTO as a linear damper. The parameters are defined in the RM3 MATLAB input file.
 
 When setting up a WEC-Sim model, it is important to note the base and follower frames. For example, for the constraint between the plate and the seabed, the seabed should be defined as the base because it is the Global Reference Frame.  Similarly, for the PTO between the float and the plate, the plate should be defined as the base.
 
