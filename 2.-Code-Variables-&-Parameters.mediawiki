@@ -50,10 +50,12 @@ with the addition of the convolution integral calculation. The wave type is the 
 The regular wave case (<code>waves.type=’regular’</code>) is for running simulations using regular waves with constant added mass and radiation damping coefficients. Wave period (<code>wave.T</code>) and wave height (<code>wave.H</code>) need to be specified in the input file. Using this option, WEC-Sim assumes that the system dynamic response is in sinusoidal steady-state form, where constant added mass and damping coefficients are used (instead of the convolution integral) to calculate wave radiation forces.
 
 ===regularCIC ===
-* Regular waves with convolution integral (waves.type=’regularCIC’): The wave type is the same as waves.type=’regular’, except the radiation forces are calculated using the convolution integral and the infinite frequency added mass.
+The regular wave with convolution integral case (<code>waves.type=’regularCIC’</code>) is the same as regular wave case (described above), except the radiation forces are calculated using the convolution integral and the infinite frequency added mass.
 
 ===irregular ===
-* Irregular waves (waves.type=’irregular’): It is the wave type for irregular wave simulations using given wave spectrum. Significant wave height wave.H, peak period wave.T and wave spectrum type (waves.spectrumtype) need to be specified in the input file. The available wave spectrum options are listed in Table 5.2.
+The irregular wave case (<code>waves.type=’irregular’</code>)is the wave type for irregular wave simulations using a given wave spectrum. Significant wave height (<code>wave.H</code>), peak period (<code>wave.T</code>) and wave spectrum type (<code>waves.spectrumtype</code>) need to be specified in the input file. The available wave spectrum options are listed below.
+
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/spetrumType.jpg]]
 
 ===irregularImport ===
 * Irregular waves with user-defined spectrum (waves.type=’irregularImport’): It is the wave type for irregular wave simulations using user-defined wave spectrum. Users need to specify the wave spectrum file name in input file as follows,
