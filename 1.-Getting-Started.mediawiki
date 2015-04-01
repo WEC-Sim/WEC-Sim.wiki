@@ -41,10 +41,21 @@ This section gives an overview of the WEC-Sim work flow and how to run WEC-Sim. 
 Table below shows the default file structure for WEC-Sim. All the necessary files for running WEC-Sim are located within a user defined folder, referred to herein as the WEC-Sim case folder or case directory.
 
 {| class="wikitable"
-|+Default files names and their locations.
-|-! Matlab Package! Recommended Version|-
-| MATLAB| R2014b Version 8.4|-
-| Simulink| R2014b Version 8.4|-
-| SimMechanics| R2014b Version 4.5|-
-| Simscape| R2014b Version 3.12|}
+|+MATLAB software required to run WEC-Sim.
+|-
+! Matlab Package
+! Recommended Version
+|-
+| MATLAB
+| R2014b Version 8.4
+|-
+| Simulink
+| R2014b Version 8.4
+|-
+| SimMechanics
+| R2014b Version 4.5
+|-
+| Simscape
+| R2014b Version 3.12
+|}
 
