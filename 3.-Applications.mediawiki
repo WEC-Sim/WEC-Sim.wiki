@@ -21,11 +21,11 @@ All WEC-Sim models consist of a input file (<code>wecSimInputFile.m</code>), and
 * Input file: <code>wecSimInputFile.m</code>
 * Simulink model: <code>rm3.slx</code>
 * Geometry file for each body: <code>float.stl</code> and <code>plate.stl</code>
-* Hydrodynamic data file(s): <code>.rm3h5</code> 
+* Hydrodynamic data file(s): <code>rm3.h5</code> 
 * Optional user defined postprocessing file: <code>userDefinedFunctions.m</code>
 
-===Simulink Model.slx===
-The first step to initiate a WEC-Sim simulation is to create the Simulink model file by dragging and dropping blocks from the WEC-Sim library into the <code><WEC model name>.slx</code> file. 
+===Simulink Model===
+The first step to initiate a WEC-Sim simulation is to create the Simulink model file by dragging and dropping blocks from the WEC-Sim library into the <code>rm3.slx</code> file. 
 
 *Step 1: Place two <code>Rigid Body</code> blocks from the WEC-Sim library in the Simulink model file, one for each RM3 rigid body, as shown in the figure below. 
 
