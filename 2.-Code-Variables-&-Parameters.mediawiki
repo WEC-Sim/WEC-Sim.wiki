@@ -74,7 +74,7 @@ This gives the user an option to generate the same "random" wave time-series as 
 
 ==2.3.3 bodyClass ==
 The body class (<code>bodyClass</code>) contains the mass and hydrodynamic properties of each body that comprises the WEC being simulated. Each body must have an iteration of the body class initiated in the input file. It is recommended that body objects are named body(<body number>). Each body object MUST be initiated by entering the following command in the WEC-Sim input file:
-      body(<#>)=bodyClass('<body name>')
+      body(<#>)=bodyClass('<body_name>')
 
       body(<#>)=bodyClass(’<bodyname>’)
 Users can specify the mass and hydrodynamic properties for each after the body object is initiated. Each body must have an iteration of the body class initiated, and have the following parameters defined (ex: for body(1):
