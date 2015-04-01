@@ -58,16 +58,16 @@ The regular wave case (<code>waves.type=’regular’</code>) is for running sim
 The regular wave with convolution integral case (<code>waves.type=’regularCIC’</code>) is the same as regular wave case (described above), except the radiation forces are calculated using the convolution integral and the infinite frequency added mass.
 
 ===irregular ===
-The irregular wave case (<code>waves.type=’irregular’</code>)is the wave type for irregular wave simulations using a given wave spectrum. Significant wave height (<code>wave.H</code>), peak period (<code>wave.T</code>) and wave spectrum type (<code>waves.spectrumtype</code>) need to be specified in the input file. The available wave spectrum options are listed below.
+The irregular wave case (<code>waves.type=’irregular’</code>)is the wave type for irregular wave simulations using a given wave spectrum. Significant wave height (<code>wave.H</code>), peak period (<code>wave.T</code>) and wave spectrum type (<code>waves.spectrumtype</code>) need to be specified in the input file. The available spectral formulations are listed below.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/spetrumType.jpg]]
 
 ===irregularImport ===
-* Irregular waves with user-defined spectrum (waves.type=’irregularImport’): It is the wave type for irregular wave simulations using user-defined wave spectrum. Users need to specify the wave spectrum file name in input file as follows,
-                 waves.spectrumDataFile=’<wave spectrum file>.txt’,
-The user-defined wave spectrum must be defined with the wave frequency (Hz) in the first row, and the spectral energy density m2/H_z in the second row. An example of which is given in the ndbcBuoyData.txt file in the applications folder of the WEC-Sim download. This format can be copied directly from NDBC buoy data. For more infor- mation on NDBC buoy data measurement descriptions, please refer to NDBC website at http://www.ndbc.noaa.gov/measdes.shtml.
+The irregular waves with user-defined spectrum case (<code>waves.type=’irregularImport’</code>) is the wave case for irregular wave simulations using user-defined wave spectrum (ex: from buoy data). Users need to specify the wave spectrum file name in WEC-Sim input file as follows:
+                 waves.spectrumDataFile=’<wave spectrum file>.txt’;
+The user-defined wave spectrum must be defined with the wave frequency (Hz) in the first row, and the spectral energy density (m^2/Hz) in the second row. An example of which is given in the <code>ndbcBuoyData.txt</code> file in the applications folder of the WEC-Sim source code. This format can be copied directly from NDBC buoy data. For more infor mation on NDBC buoy data measurement descriptions, please refer to [http://www.ndbc.noaa.gov/measdes.shtml NDBC website].
 
-Note that, by default, the random wave phase for irregular waves are generated arbitrarily (waves.randPreDefined=0). If the user specifies waves.randPreDefined=1 in the input file, the random phase of the waves will be generated using the rand function in MATLAB with a seed value of 1. This gives the user an option to generate the same random wave every time if needed.
+Note: by default, the random wave phase for irregular waves are generated arbitrarily (waves.randPreDefined=0). If the user specifies waves.randPreDefined=1 in the input file, the random phase of the waves will be generated using the rand function in MATLAB with a seed value of 1. This gives the user an option to generate the same random wave every time if needed.
 Typing doc waveClass from the MATLAB Command Window provides more information on the class functionality and the available wave properties are shown and described in Figure 5.4.
 
 ==2.3.3 bodyClass ==
