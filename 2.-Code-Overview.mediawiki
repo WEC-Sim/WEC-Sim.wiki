@@ -75,17 +75,37 @@ This gives the user an option to generate the same "random" wave time-series as 
 ==2.3.3 bodyClass ==
 The body class (<code>bodyClass</code>) contains the mass and hydrodynamic properties of each body that comprises the WEC being simulated. Each body must have an iteration of the body class initiated in the input file. It is recommended that body objects are named body(<#>). Each body object MUST be initiated by entering the following command in the WEC-Sim input file:
                     body(<#>)=bodyClass('body name')
+
 Users can specify the mass and hydrodynamic properties for each after the body object is initiated. Each body must have an iteration of the body class initiated, and have the following parameters defined:
                     body(<#>).hydroDataType
                     body(<#>).hydroDataLocation
                     body(<#>).mass
                     body(<#>).cg
                     body(<#>).momOfInertia
+
 Users have the option of accepting the default values for the remaining body parameters, or specify their own values. The available wave parameters, and default values defined in the body class can be found by typing the following command in the MATLAB Command Window:
                   doc bodyClass
+
 For example, the viscous drag can be specified by entering the (nondimensional) viscous drag coefficient and the characteristic area (in m^2) in vector format the WEC-Sim input file as follows:
                     body(<#>).cd= [0 0 1.3 0 0 0];
             body(<#>).characteristicArea= [0 0 100 0 0 0];
 
 ==2.3.4 constraintClass ==
+The constraint object is used to connect bodies to the Global Reference Frame. The constraint
+variable should be initiated by entering the following:
+                    constraint(<constraint number>)=constraintClass('<constraint name>');
+For rotational constraint (i.e., pitch), the user also needs to specify its location of the rotational
+joint with respect to the global reference frame in the constraint(<constraint
+number>).loc variable
+
 ==2.3.5 ptoClass ==
+The pto object extracts power from body motion with respect to a xed reference frame or
+another body. The pto objects can also constrain motion to certain degrees of freedom. The
+pto variable should be initiated by entering
+                    pto(<pto number>)=ptoClass('<pto name>');
+For rotational ptos (Local RY), the user also needs to set its location. The users also
+have the option to specify the damping (pto(<pto number>).c) and stiness (pto(<pto
+number>).k) values to represent the PTO system. Both have a default value of 0, and the
+users can overwrite the default values in the input le. For example, the users can specify a
+damping value by entering the following:
+                    pto(<pto number>).c=<pto damping value>;
