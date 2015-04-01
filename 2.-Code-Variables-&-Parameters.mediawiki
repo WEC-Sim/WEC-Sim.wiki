@@ -39,7 +39,8 @@ The wave class (<code>waveClass</code>) contains all the information that define
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/waveClass.jpg]]
 
 ===noWave ===
-The noWave case (<code>waves.type=’noWave’</code>) is for running WEC-Sim simulations without waves, using constant added mass and radiation damping coefficients. Accordingly, users must still provide hydro coefficients from a BEM solve before executing WEC-Sim. In addition, users MUST specify the period from which the hydrodynamic coefficients are selected by defining the <code>waves.noWaveHydrodynamicCoeffT</code> variable. This "wave" case is typically used to run decay tests for comparisons.
+The noWave case (<code>waves.type=’noWave’</code>) is for running WEC-Sim simulations without waves, using constant added mass and radiation damping coefficients. This "wave" case is typically used to run decay tests for comparisons. Users must still provide hydro coefficients from a BEM solve before executing WEC-Sim. In addition, users MUST specify the period from which the hydrodynamic coefficients are selected by defining the following in the input file:
+                  waves.noWaveHydrodynamicCoeffT = <user specified wave period>; 
 
 ===noWaveCIC ===
 The noWaveCIC case (<code>waves.type=’noWaveCIC’</code>) is the same as the noWave case described above, 
