@@ -3,8 +3,8 @@ This section provides a description of the WEC-Sim source code and its structure
 =5.1 Units=
 All units within WEC-Sim are in the MKS (meters-kilograms-seconds system) and angular measurements are specified in radians unless otherwise specified.
 
-=5.2 wecSimInputFile=
-A WEC-Sim input file, <code>wecSimInputFile.m<code> is required for each run. The input file MUST be placed inside the case directory for the run and MUST be named <code>wecSimInputFile.m</code>. The input file contains information needed to run WEC-Sim simulations. Descriptions of the four primary functions the WEC-Sim input file serves will be given in the following sections. Example <code>wecSimInputFile.m<code> files are provided in the [[https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section]], and are also provided in the WEC-Sim source code in the applications folder.
+=5.2 WEC-Sim Input File, <code>wecSimInputFile</code> =
+A WEC-Sim input file, <code>wecSimInputFile.m</code> is required for each run. The input file MUST be placed inside the case directory for the run and MUST be named <code>wecSimInputFile.m</code>. The input file contains information needed to run WEC-Sim simulations. Descriptions of the four primary functions the WEC-Sim input file serves will be given in the following sections. Example <code>wecSimInputFile.m</code> files are provided in the [[https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section]], and are also provided in the WEC-Sim source code in the applications folder.
 
 ==5.2.1 Specification of Simulation Parameters==
 Within the input file, the user specifies simulation parameters, such as simulation duration and time step. As shown in Figure 5.1, simulation parameters are specified within the simu variable, which is a member of the simulationClass. Users also specify the name of the Simulink/SimMechanics WEC model within the simu variable. The simulation parameters that are available for the user to set within the simulationClass are described in more detail in Section 5.3.1.
