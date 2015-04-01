@@ -67,7 +67,7 @@ Table below shows the default file structure for WEC-Sim. All the necessary file
 ===1.2.2 Steps To Run WEC-Sim===
 The overview of the WEC-Sim work flow is shown in the figure below. We describe the steps in setting up and running a WEC-Sim simulations in the following:
 
-[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Getting_Started/WECSimWorkflow.png]]
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Getting_Started/WECSimWorkflow.png|20px|]]
 
 ====Step 1: Pre-Processing====
 Run WAMIT to generate the hydrodynamic coefficients for each body of the WEC device. WEC-Sim will read the WAMIT-generated hydrodynamic coefficients from the WAMIT out- put file (<wamit file name>.out). To ensure that WEC-Sim uses the correct hydrodynamic coefficients to model the WEC system, the center of gravity for each body MUST be at the origin of the body coordinate system (XBODY) in WAMIT. Note that the current version of WEC-Sim does not account for the multidirectional wave heading and WEC-Sim will use whatever wave heading was modeled in WAMIT. More details on WAMIT setup are given in the WAMIT User Manual<ref>wamit</ref>.
