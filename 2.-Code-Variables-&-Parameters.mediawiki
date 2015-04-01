@@ -1,7 +1,12 @@
 This section provides a description of the WEC-Sim source code and its structure. The WEC-Sim source code is a series of MATLAB m-files that read the user input data, perform preprocessing calculations, and run the Simulink/SimMechanics time-domain simulations.
 
-=2.1 Units=
+=2.1 Conventions=
 All units within WEC-Sim are in the MKS (meters-kilograms-seconds system) and angular measurements are specified in radians unless otherwise specified.
+
+The WEC-Sim coordinate system assumes that the X axis is in the direction of wave propagation if the wave heading angle is equal to zero, the Z axis is in the vertical upwards direction, and the Y axis direction
+is defned by the right-hand rule (as shown below).
+
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/coordinateSystem.png]]
 
 =2.2 WEC-Sim Input File Structure =
 The WEC-Sim input file (<code>wecSimInputFile.m</code>) is required for each run. The input file MUST be placed inside the case directory for the run and MUST be named <code>wecSimInputFile.m</code>. The input file contains information needed to run WEC-Sim simulations. Descriptions of the four primary functions the WEC-Sim input file serves will be given in the following sections. Example WEC-Sim input files are provided in the [https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section], and are also provided in the WEC-Sim source code in the applications folder.
