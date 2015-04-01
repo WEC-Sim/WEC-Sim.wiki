@@ -104,7 +104,7 @@ The pto class (<code>ptoClass</code>) extracts power from relative body motion w
 pto variable should be initiated by entering the following command in the WEC-Sim input file:
                 pto(<#>) = ptoClass('<pto name>');
 For rotational ptos (Local RY), users also needs to specify the pto location. In the PTO class, users can also
-specify linear damping (<code>pto(<#>).c</code>) and stiffness (<code>pto(<#>).k/<code>) values to represent the PTO system (both have a default value of 0). Users can overwrite the default values in the input file, for example to specify a damping value by entering the following in the WEC-Sim input file:
+specify linear damping (<code>pto(<#>).c</code>) and stiffness (<code>pto(<#>).k</code>) values to represent the PTO system (both have a default value of 0). Users can overwrite the default values in the input file, for example to specify a damping value by entering the following in the WEC-Sim input file:
                  pto(<#>).c 
 
 = <pto damping value>;
