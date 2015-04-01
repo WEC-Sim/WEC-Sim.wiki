@@ -11,13 +11,23 @@ Within the input file, the user specifies simulation parameters, such as simulat
 
 ===5.2.2 Specification of Body Parameters===
 WEC-Sim assumes that every WEC devices is composed of rigid bodies that are exposed to wave forces. For each body, users MUST specify body properties within the body variable in the input file, including mass, moment of inertia, center of gravity, and the WAMIT files that describe the hydrodynamic properties (see Figure 5.1). The body parameters that are available for the user to set within the bodyClass are described in more detail in Section 5.3.2.
+
 ===5.2.3 Specification of Wave Parameters===
+Within the input file, users MUST provide information on the wave condition for the simu- lation. The user MUST specify the wave condition within the waves variable. The options that are available for the user to set within the waveClass are discussed in more detail in Section 5.3.3.
 
 ===5.2.4 Specification of Power Take-Off and Constraint Parameters===
+PTO and constraint blocks connect WEC bodies to each other (and possibly to the seabed). The properties of the PTO and constraint are defined within pto variable and constraint variable, respectively. The options that are available for the user to specify are described in more detail in Sections 5.3.4 and 5.3.5 .
 
 ==5.3 WEC-SimCode==
+All data that are needed for a WEC-Sim simulation are contained within simu, body, waves, pto and constraint variables that are instances of the simulationClass, bodyClass, wavesClass, and jointClass objects, respectively. These objects are created in MAT- LAB classes. The user can interact with these variables within the WEC-Sim input file, wecSimInputFile.m, (see Figure 5.1). The remainder of this section describes the data within the WEC-Sim objects and how to interact with the objects to set relevant simulation input parameters. Examples of using WEC-Sim to simulate WEC devices and input files are described in Chapter 6.
 
 ===5.3.1 simulationClass=== 
+
+The simulationClass contains the simulation parameters and solver settings needed to exe- cute WEC-Sim. The user can set the relevant simulation properties in the wecSimInputFile.m. The user MUST specify the name of the Simulink/SimMechanics WEC model, which can be set by entering the following command in the input file
+                  simu.simMechanicsFile=’<WEC Model Name>.slx’;
+By doing nothing, users have the option of accepting the default values for all the other simulation parameters. Available simulation properties and the default values for each, shown in Figure 5.2, can be explored further by typing doc simulationClass from within the MATLAB Command Window. The users can also specify simulation parameters and solver settings in the input file to overwrite the default values. For example, the end time of a simulation can be set by entering the following command
+                  simu.endTime = <user specified end time>
+
 ===5.3.2 bodyClass===
 ===5.3.3 waveClass===
 ===5.3.4 constraintClass===
