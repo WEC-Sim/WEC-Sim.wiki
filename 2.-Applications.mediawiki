@@ -101,3 +101,11 @@ In this section, the WEC-Sim MATLAB input file, <code>wecSimInputFile.m</code>, 
 Once the WEC-Sim Simulink model is set up and the OSWEC properties are defined in the MATLAB input file, the user can then run the OSWEC model in WEC-Sim by running the <code>wecSim</code> command from the MATLAB Command Window..  The figure below shows the final OSWEC Simulink model and the WEC-Sim GUI showing the OSWEC during the simulation. For more information on using WEC-Sim to model the OSWEC device, refer to <ref>y._yu_development_2014</ref> and <ref>y._yu_design_2014</ref>.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_WECSim_GUI.JPG]]
+
+==2.3 - WEC-Sim Test Cases==
+
+===2.3.1 RM3 Test Case (Regular Waves)===
+
+===2.3.2 RM3 Test Case (Irregular Waves - State Space)===
+
+===2.3.3 OSWEC Test Case===
