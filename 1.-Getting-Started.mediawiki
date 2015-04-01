@@ -33,3 +33,18 @@ Open the <code>wecSimStartup.m</code> file (located in top level wec-sim folder,
 Open the Simulink Library Browser by typing <code>simulink</code> from the [http://www.mathworks.com/help/matlab/matlab_env/enter-statements-in-command-window.html MATLAB Command Window]. Once the Simulink Library Browser opens, [http://www.mathworks.com/help/simulink/gui/use-the-library-browser.html?searchHighlight=simulink%20Refresh%20the%20Library%20Browser Refresh the Simulink Library]. The WEC-Sim Library of Body Elements, Constraints, Frames and PTOs should now be visible (as shown below). The WEC-Sm library should now be accessible every time Simulink is opened. For more information on using and modifying library blocks refer to the [http://www.mathworks.com/help/simulink/ Simulink Documentation].
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Getting_Started/WEC-Sim_Library.jpg]]
+
+==1.2 Running WEC-Sim==
+This section gives an overview of the WEC-Sim work flow and how to run WEC-Sim. Here we describe the file structure of the WEC-Sim runs and the steps for setting up and running a WEC-Sim simulation. Detailed descriptions and options for input parameters for the input file are described in the Code Overview Section. Specific examples of using WEC-Sim to simulate WEC devices are presented in the Application Section.
+
+===1.2.1 File Structure Overview===
+Table below shows the default file structure for WEC-Sim. All the necessary files for running WEC-Sim are located within a user defined folder, referred to herein as the WEC-Sim case folder or case directory.
+
+{| class="wikitable"
+|+Default files names and their locations.
+|-! Matlab Package! Recommended Version|-
+| MATLAB| R2014b Version 8.4|-
+| Simulink| R2014b Version 8.4|-
+| SimMechanics| R2014b Version 4.5|-
+| Simscape| R2014b Version 3.12|}
+
