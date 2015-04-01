@@ -37,7 +37,7 @@ The WEC-Sim code has default values defined for all the other simulation paramet
                  doc simulationClass
 These default values can be overwritten by the user, as demonstrated in the [https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section]. For example, the end time of a simulation can be set by entering the following command:
                   simu.endTime = <user specified end time>;
-Note: By default, running the irregular wave (<code>waves.type=’irregular’</code> and <code>waves.type=’irregularImport’</code>), regular wave with convolution integral (<code>waves.type=’regularCIC’</code>) or no wave with convolution integral (<code>waves.type=’noWaveCIC’</code>), WEC-Sim solves the fluid memory term using the convolution integral formulation. Users have the option to use the state space model by specifying the following in the WEC-Sim input file:
+Note: By default, running the irregular wave (irregular and irregularImport), regular wave with convolution integral (regularCIC) or no wave with convolution integral (noWaveCIC), WEC-Sim calculates the fluid memory term using the convolution integral formulation. Users have the option to use the state space model by specifying the following in the WEC-Sim input file:
                  simu.ssCalc=1;
 
 ==2.3.2 waveClass ==
