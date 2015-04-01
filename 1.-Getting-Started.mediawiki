@@ -57,9 +57,10 @@ Table below shows the default file structure for WEC-Sim. All the necessary file
 |-
 | Hydrodynamic Data
 | <code><hydro-data name>.hd5</code>
-| Hydro-data directory
+| Hydrodata
 |-
-| Simscape
-| R2014b Version 3.12
+| Geometry
+| <code><STL File Name>.stl</code>
+| geometry
 |}
 
