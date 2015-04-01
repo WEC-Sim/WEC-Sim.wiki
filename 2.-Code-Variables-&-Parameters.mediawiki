@@ -39,13 +39,14 @@ The wave class (<code>waveClass</code>) contains all the information that define
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/waveClass.jpg]]
 
 ===noWave ===
-The no wave case (<code>waves.type=’noWave’</code>) is for running WEC-Sim simulations without waves, using constant added mass and radiation damping coefficients. Accordingly, users must still provide hydro coefficients from a BEM solve before executing WEC-Sim. In addition, users MUST specify the period from which the hydrodynamic coefficients are selected by defining the <code>waves.noWaveHydrodynamicCoeffT</code> variable. This "wave" case is typically used to run decay tests for comparisons.
+The noWave case (<code>waves.type=’noWave’</code>) is for running WEC-Sim simulations without waves, using constant added mass and radiation damping coefficients. Accordingly, users must still provide hydro coefficients from a BEM solve before executing WEC-Sim. In addition, users MUST specify the period from which the hydrodynamic coefficients are selected by defining the <code>waves.noWaveHydrodynamicCoeffT</code> variable. This "wave" case is typically used to run decay tests for comparisons.
 
 ===noWaveCIC ===
-* No waves with convolution integral calculation (waves.type=’noWaveCIC’): The wave type is the same as noWave, except the radiation forces are calculated using the convolution integral and the infinite frequency added mass.
+The noWaveCIC case (<code>waves.type=’noWaveCIC’</code>) is the same as the noWave case described above, 
+with the addition of the convolution integral calculation. The wave type is the same as noWave, except the radiation forces are calculated using the convolution integral and the infinite frequency added mass.
 
 ===regular ===
-*Regular waves (waves.type=’regular’): It is the wave type for running simulations using regular waves with constant added mass and radiation damping coefficients. Wave period wave.T and wave height wave.H need to be specified in the input file. Using this option, we assume that the system dynamic response is in sinusoidal steady- state form, where constant added mass and damping coefficients are used and the convolution integral is NOT used to calculate wave radiation forces.
+The regular wave case (<code>waves.type=’regular’</code>) is for running simulations using regular waves with constant added mass and radiation damping coefficients. Wave period (<code>wave.T</code>) and wave height (<code>wave.H</code>) need to be specified in the input file. Using this option, WEC-Sim assumes that the system dynamic response is in sinusoidal steady-state form, where constant added mass and damping coefficients are used (instead of the convolution integral) to calculate wave radiation forces.
 
 ===regularCIC ===
 * Regular waves with convolution integral (waves.type=’regularCIC’): The wave type is the same as waves.type=’regular’, except the radiation forces are calculated using the convolution integral and the infinite frequency added mass.
