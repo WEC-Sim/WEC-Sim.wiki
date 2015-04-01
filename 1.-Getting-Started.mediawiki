@@ -82,7 +82,7 @@ Next, the user must build the device model using the Simulink/SimMechanics toolb
 ====Step 3: Create WEC-Sim Input File====
 A WEC-Sim input file needs to be created in the case directory, and it MUST be named <code>wecSimInputFile.m</code>. An example of the input file for a two-body point absorber is shown in the following figure. In the input file, the simulation settings, sea state, body mass properties, PTO, and constraints are specified. In addition, users MUST specify the Simulink/SimMechanics model file name in the <code>wecSimInputFile.m</code>, which is
 
-         <code>simu.simMechanicsFile=</code>.
+         <code>simu.simMechanicsFile</code>.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Getting_Started/runWECSim_mod.png]]
 
