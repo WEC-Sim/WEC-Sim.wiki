@@ -18,7 +18,7 @@ Within the input file, users specify simulation class (<code>simulationClass</co
 Within the input file, users MUST specify wave class (<code>waveClass</code>) parameters defining wave conditions for the simulation using the <code>waves</code> object. The user MUST specify the wave condition within the waves variable. The options that are available for the user to set within the wave class are discussed in more detail in Section 2.3.2.
 
 ==2.2.3 Body Class==
-Within in the input file, users MUST specify body class (<code>bodyClass</code>) parameters using the <code>body</code> object for each body. WEC-Sim assumes that every WEC is composed of rigid bodies exposed to wave forcing. For each body, users MUST specify body properties within the body class in the input file. Body class parameters include mass (<code>body(1).mass</code>), moment of inertia (<code>body(1).momOfInertia</code>), center of gravity (<code>body(1).cg</code>), and the WAMIT files that describe the hydrodynamic properties (refer to sample input file in [https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section]). The body parameters that are available for the user to set within the body class are described in more detail in Section 2.3.3.
+Within in the input file, users MUST specify body class (<code>bodyClass</code>) parameters using the <code>body</code> object for each body. WEC-Sim assumes that every WEC is composed of rigid bodies exposed to wave forcing. For each body, users MUST specify body properties within the body class in the input file. Body class parameters include mass (<code>body(#).mass</code>), moment of inertia (<code>body(#).momOfInertia</code>), center of gravity (<code>body(#).cg</code>), and the WAMIT files that describe the hydrodynamic properties (refer to sample input file in [https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section]). The body parameters that are available for the user to set within the body class are described in more detail in Section 2.3.3.
 
 ==2.2.4 Constraint Class==
 WEC-Sim constraint blocks connect WEC bodies to on another other (and possibly to the seabed) by constraining DOFs. The properties of the constraint class (<code>constraintClass</code>) are defined in the <code>constraint</code> object. The parameters available for user specification are described in in Section 2.3.4.
@@ -97,12 +97,9 @@ For rotational constraint (i.e., pitch), the user also needs to specify its loca
 joint with respect to the global reference frame in the <code>constraint(<#>).loc</code> variable
 
 ==2.3.5 ptoClass ==
-The pto object extracts power from body motion with respect to a xed reference frame or
-another body. The pto objects can also constrain motion to certain degrees of freedom. The
-pto variable should be initiated by entering
+The pto class (<code>ptoClass</code>) extracts power from relative body motion with respect to a fixed reference frame or another body. The pto objects can also constrain motion to certain degrees of freedom (for example relative heave motion between the float and spar of a point absorber). The
+pto variable should be initiated by entering the following command in the WEC-Sim input file:
                 pto(<#>)=ptoClass('<pto name>');
-For rotational ptos (Local RY), the user also needs to set its location. The users also
-have the option to specify the damping (pto(<#>).c) and stiffness (pto(<#>).k) values to represent the PTO system. Both have a default value of 0, and the
-users can overwrite the default values in the input file. For example, the users can specify a
-damping value by entering the following:
-                    pto(<pto number>).c=<pto damping value>;
+For rotational ptos (Local RY), users also needs to specify the pto location. In the PTO class, users can also
+specify linear damping (<code>pto(<#>).c</code>) and stiffness (<code>pto(<#>).k/<code>) values to represent the PTO system (both have a default value of 0). Users can overwrite the default values in the input file, for example to specify a damping value by entering the following in the WEC-Sim input file:
+                    pto(<#>).c=<pto damping value>;
