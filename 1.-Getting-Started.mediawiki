@@ -1,4 +1,3 @@
-=Getting Started=
 The WEC-Sim source code is written in [http://www.mathworks.com/products/matlab/ MATLAB], and the BEM preprocessors are written in Python. Running the WEC-Sim code requires users to install MATLAB, the MATLAB toolboxes listed in the Table below, Python, and the WEC-Sim source code. WEC-Sim was developed in MATLAB R2014b; this is the version of MATLAB that is supported by WEC-Sim.
 
 {| class="wikitable"
@@ -20,7 +19,7 @@ The WEC-Sim source code is written in [http://www.mathworks.com/products/matlab/
 | R2014b Version 3.12
 |}
 
-==Downloading and Installing WEC-Sim==
+==1.1 Downloading and Installing WEC-Sim==
 ===Step 1: Install MATLAB===
 Install MATLAB and the additional toolboxes listed in the table above. To ensure that all of the required toolboxes installed, type the <code>ver</code> command in the [http://www.mathworks.com/help/matlab/matlab_env/enter-statements-in-command-window.html MATLAB Command Window]. Consult the [http://www.mathworks.com MathWorks website] for more information on performing this step.
 
