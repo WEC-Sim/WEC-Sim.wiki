@@ -3,7 +3,7 @@ This section provides a description of the WEC-Sim source code and its structure
 =2.1 Units=
 All units within WEC-Sim are in the MKS (meters-kilograms-seconds system) and angular measurements are specified in radians unless otherwise specified.
 
-=2.2 Input File Structure =
+=2.2 WEC-Sim Input File Structure =
 The WEC-Sim input file, <code>wecSimInputFile.m</code> is required for each run. The input file MUST be placed inside the case directory for the run and MUST be named <code>wecSimInputFile.m</code>. The input file contains information needed to run WEC-Sim simulations. Descriptions of the four primary functions the WEC-Sim input file serves will be given in the following sections. Example <code>wecSimInputFile.m</code> files are provided in the [https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section], and are also provided in the WEC-Sim source code in the applications folder.
 
 ==2.2.1 Simulation Class==
@@ -22,7 +22,7 @@ Constraint blocks connect WEC bodies to each other (and possibly to the seabed).
 Power Take-Off (PTO) blocks connect WEC bodies to each other (and possibly to the seabed). The properties of the PTO are defined within pto object. The options that are available for the user to specify are described in more detail in Section 5.3.5.
 
 =2.3 WEC-Sim Objects=
-All data that are needed for a WEC-Sim simulation are contained within simu, body, waves, pto and constraint variables that are instances of the simulationClass, bodyClass, wavesClass, and jointClass objects, respectively. These objects are created in MAT- LAB classes. The user can interact with these variables within the WEC-Sim input file, wecSimInputFile.m, (see Figure 5.1). The remainder of this section describes the data within the WEC-Sim objects and how to interact with the objects to set relevant simulation input parameters. Examples of using WEC-Sim to simulate WEC devices and input files are described in Chapter 6.
+All information required to run WEC-Sim simulations is contained within the simu, waves, body, pto, and constraint objects (instances of the simulationClass, wavesClass, bodyClass, constraintClass and ptoClass).  The user can interact with these variables within the WEC-Sim input file <code>wecSimInputFile.m</code>. The remainder of this section describes the parameters defined within the WEC-Sim objects, and how to interact with the WEC-Sim objects to set simulation input parameters. 
 
 ==2.3.1 simulationClass Parameters==
 
