@@ -1,6 +1,6 @@
 This section provides a description of the WEC-Sim source code and its structure. The WEC-Sim source code is a series of MATLAB m-files that read the user input data, perform preprocessing calculations, and run the Simulink/SimMechanics time-domain simulations.
 
-=2.1 Conventions=
+=2.1 Code Conventions=
 All units within WEC-Sim are in the MKS (meters-kilograms-seconds system) and angular measurements are specified in radians unless otherwise specified.
 
 The WEC-Sim coordinate system assumes that the X axis is in the direction of wave propagation if the wave heading angle is equal to zero, the Z axis is in the vertical upwards direction, and the Y axis direction
@@ -91,12 +91,10 @@ For example, the viscous drag can be specified by entering the (nondimensional) 
             body(<#>).characteristicArea= [0 0 100 0 0 0];
 
 ==2.3.4 constraintClass ==
-The constraint object is used to connect bodies to the Global Reference Frame. The constraint
-variable should be initiated by entering the following:
-                    constraint(<constraint number>)=constraintClass('<constraint name>');
+The constraint class (<code>constraintClass</code>) is used to connect bodies to the Global Reference Frame. The constraint variable should be initiated by entering the following command in the WEC-Sim input file:
+                    constraint(<#>)=constraintClass('<constraint name>');
 For rotational constraint (i.e., pitch), the user also needs to specify its location of the rotational
-joint with respect to the global reference frame in the constraint(<constraint
-number>).loc variable
+joint with respect to the global reference frame in the <code>constraint(<#>).loc</code> variable
 
 ==2.3.5 ptoClass ==
 The pto object extracts power from body motion with respect to a xed reference frame or
