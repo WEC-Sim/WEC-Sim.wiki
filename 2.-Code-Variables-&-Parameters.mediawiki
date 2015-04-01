@@ -19,7 +19,7 @@ Within in the input file, users MUST specify body class parameters using the <co
 Constraint blocks connect WEC bodies to each other (and possibly to the seabed). The properties of the PTO and constraint are defined within constraint object, respectively. The options that are available for the user to specify are described in more detail in Section 2.3.4.
 
 ==2.2.4 PTO Class==
-Power Take-Off (PTO) blocks connect WEC bodies to each other (and possibly to the seabed). The properties of the PTO are defined within pto object. The options that are available for the user to specify are described in more detail in Section 5.3.5.
+Power Take-Off (PTO) blocks connect WEC bodies to each other (and possibly to the seabed). The properties of the PTO are defined within pto object. The options that are available for the user to specify are described in more detail in Section 2.3.5.
 
 =2.3 WEC-Sim Objects=
 All information required to run WEC-Sim simulations is contained within the simu, waves, body, pto, and constraint objects (instances of the simulationClass, wavesClass, bodyClass, constraintClass and ptoClass).  The user can interact with these variables within the WEC-Sim input file <code>wecSimInputFile.m</code>. The remainder of this section describes the parameters defined within the WEC-Sim objects, and how to interact with the WEC-Sim objects to set simulation input parameters. 
@@ -27,9 +27,9 @@ All information required to run WEC-Sim simulations is contained within the simu
 ==2.3.1 simulationClass Parameters==
 
 The <code>simulationClass</code> contains the simulation parameters and solver settings needed to execute the WEC-Sim code. Users can set relevant simulation properties in the <code>wecSimInputFile.m</code>. Users MUST specify the name of the Simulink/SimMechanics WEC model, which can be set by entering the following command in the input file
-                 <code>simu.simMechanicsFile=’<WEC Model Name>.slx’;</code>
+                 simu.simMechanicsFile=’<WEC Model Name>.slx’;
 The WEC-Sim code has default values defined for all the other simulation parameters. Available simulation properties and the default values can be found by typing <code>doc simulationClass</code> from within the MATLAB Command Window. These default values can be overwritten by the user, as demonstrated in the [https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section]. For example, the end time of a simulation can be set by entering the following command
-                  <code> simu.endTime = <user specified end time>; </code>
+                  simu.endTime = <user specified end time>;
 
 ==2.3.2 waveClass Parameters==
 The waveClass contains all the information that defines the wave conditions for the time- domain simulation. Specifically, Table 5.1 lists the types of wave environment that is supported by WEC-Sim.
