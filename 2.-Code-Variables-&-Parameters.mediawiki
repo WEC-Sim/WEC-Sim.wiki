@@ -6,19 +6,19 @@ All units within WEC-Sim are in the MKS (meters-kilograms-seconds system) and an
 =5.2 WEC-Sim Input File =
 The WEC-Sim input file, <code>wecSimInputFile.m</code> is required for each run. The input file MUST be placed inside the case directory for the run and MUST be named <code>wecSimInputFile.m</code>. The input file contains information needed to run WEC-Sim simulations. Descriptions of the four primary functions the WEC-Sim input file serves will be given in the following sections. Example <code>wecSimInputFile.m</code> files are provided in the [[https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section]], and are also provided in the WEC-Sim source code in the applications folder.
 
-==5.2.1 Specification of Simulation Parameters==
+==5.2.1 Simulation Class Parameters==
 Within the input file, the user specifies simulation parameters, such as simulation duration and time step. As shown in Figure 5.1, simulation parameters are specified within the simu variable, which is a member of the simulationClass. Users also specify the name of the Simulink/SimMechanics WEC model within the simu variable. The simulation parameters that are available for the user to set within the simulationClass are described in more detail in Section 5.3.1.
 
-==5.2.2 Specification of Body Parameters==
+==5.2.2 Body Class Parameters==
 WEC-Sim assumes that every WEC devices is composed of rigid bodies that are exposed to wave forces. For each body, users MUST specify body properties within the body variable in the input file, including mass, moment of inertia, center of gravity, and the WAMIT files that describe the hydrodynamic properties (see Figure 5.1). The body parameters that are available for the user to set within the bodyClass are described in more detail in Section 5.3.2.
 
-==5.2.3 Specification of Wave Parameters==
+==5.2.3 Wave Class Parameters==
 Within the input file, users MUST provide information on the wave condition for the simu- lation. The user MUST specify the wave condition within the waves variable. The options that are available for the user to set within the waveClass are discussed in more detail in Section 5.3.3.
 
-==5.2.4 Specification of Power Take-Off and Constraint Parameters==
-PTO and constraint blocks connect WEC bodies to each other (and possibly to the seabed). The properties of the PTO and constraint are defined within pto variable and constraint variable, respectively. The options that are available for the user to specify are described in more detail in Sections 5.3.4 and 5.3.5 .
+==5.2.4 PTO and Constraint Class Parameters==
+Power Take-Off (PTO) and Constraint blocks connect WEC bodies to each other (and possibly to the seabed). The properties of the PTO and constraint are defined within pto variable and constraint variable, respectively. The options that are available for the user to specify are described in more detail in Sections 5.3.4 and 5.3.5 .
 
-=5.3 WEC-SimCode=
+=5.3 WEC-Sim Code Structure=
 All data that are needed for a WEC-Sim simulation are contained within simu, body, waves, pto and constraint variables that are instances of the simulationClass, bodyClass, wavesClass, and jointClass objects, respectively. These objects are created in MAT- LAB classes. The user can interact with these variables within the WEC-Sim input file, wecSimInputFile.m, (see Figure 5.1). The remainder of this section describes the data within the WEC-Sim objects and how to interact with the objects to set relevant simulation input parameters. Examples of using WEC-Sim to simulate WEC devices and input files are described in Chapter 6.
 
 ==5.3.1 simulationClass==
