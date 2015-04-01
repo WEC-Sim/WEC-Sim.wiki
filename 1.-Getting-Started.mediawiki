@@ -75,7 +75,7 @@ Run WAMIT to generate the hydrodynamic coefficients for each body of the WEC dev
 Next the user must create representations of the WEC bodies in the STL file format. The STL files are used to visualize the WEC bodies in the WEC-Sim/MATLAB graphical user interface.
 
 ====Step 2: Build Device Simulink/SimMechanics Model====
-Next, the user must build the device model using the Simulink/SimMechanics toolboxes and the WEC-Sim Library (see Chapter 4). Figure 3.3 shows an example of a a two-body point absorber modeled in Simulink/SimMechanics.
+Next, the user must build the device model using the Simulink/SimMechanics toolboxes and the WEC-Sim Library. Figure below shows an example of a a two-body point absorber modeled in Simulink/SimMechanics.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Getting_Started/exampleWecModel.png]]
 
