@@ -1,11 +1,16 @@
+This section describes the WEC-Sim source code and the code structure. For the purposes of this document, we define the the source code as the MATLAB m-files that read the user input data, perform pre-processing calculations that take place before the Simulink/SimMechanics time-domain simulations are performed.
+
 ==5.1 Units==
+All units within WEC-Sim are in the MKS (meters-kilograms-seconds system) and angular measurements are specified in radians unless otherwise specified.
 
 ==5.2 WEC-SimInputFile==
+A WEC-Sim input file is required for each run. It MUST be placed inside the case directory for the run and MUST be named <code>wecSimInputFile.m</code>. Figure below shows an example of the input file for a two-body point absorber. The input file contains information needed to run WEC-Sim simulations. Specifically, it serves four primary functions, each of which will be described in the following paragraphs.
 
 ===5.2.1 Specification of Simulation Parameters===
+Within the input file, the user specifies simulation parameters, such as simulation duration and time step. As shown in Figure 5.1, simulation parameters are specified within the simu variable, which is a member of the simulationClass. Users also specify the name of the Simulink/SimMechanics WEC model within the simu variable. The simulation parameters that are available for the user to set within the simulationClass are described in more detail in Section 5.3.1.
 
 ===5.2.2 Specification of Body Parameters===
-
+WEC-Sim assumes that every WEC devices is composed of rigid bodies that are exposed to wave forces. For each body, users MUST specify body properties within the body variable in the input file, including mass, moment of inertia, center of gravity, and the WAMIT files that describe the hydrodynamic properties (see Figure 5.1). The body parameters that are available for the user to set within the bodyClass are described in more detail in Section 5.3.2.
 ===5.2.3 Specification of Wave Parameters===
 
 ===5.2.4 Specification of Power Take-Off and Constraint Parameters===
