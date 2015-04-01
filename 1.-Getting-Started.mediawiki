@@ -64,7 +64,7 @@ Table below shows the default file structure for WEC-Sim. All the necessary file
 | geometry
 |}
 
-===3.2.2 Steps To Run WEC-Sim===
+===1.2.2 Steps To Run WEC-Sim===
 The overview of the WEC-Sim work flow is shown in the figure below. We describe the steps in setting up and running a WEC-Sim simulations in the following:
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Getting_Started/WECSimWorkflow.png]]
