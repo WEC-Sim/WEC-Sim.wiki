@@ -1,6 +1,6 @@
 In this section, we describes how to use WEC-Sim to model two different WECs.  The first application models a two-body point absorber WEC and the second application models an OSWEC. The files corresponding to these two examples are included in the *Applications* directory.
 
-==2.1 RM3 Two-Body Point Absorber (Regular Waves)==
+==2.1 RM3 Two-Body Point Absorber (in regular waves)==
 
 ===2.1.1 Geometry Definition===
 As the first application of the WEC-Sim code, We selected the Reference Model 3 (RM3) two-body point absorber design. Although the WEC is free to move in all 6DOF in response to wave motion, power is captured in the relative heave direction. The RM3 device was selected only  because the design has already been well characterized both numerically and experimentally as a result of the DOE-funded Reference Model Project, more information on this project available at [http://energy.sandia.gov/rmp]. In addition, the device has relatively simple operating principles and is representative of what WEC industry is currently pursuing. RM3 is a simple two-body point absorber, consisting of a float and a reaction plate. The full-scale dimensions of the RM3 and its mass properties are are shown in the figure and table below.
@@ -9,14 +9,14 @@ As the first application of the WEC-Sim code, We selected the Reference Model 3 
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_MassProps.jpg]]
 
-===1.2Hydrodynamic Data Pre-Processing===
+===2.1.2Hydrodynamic Data Pre-Processing===
 
-===1.3 Modeling RM3 in WEC-Sim===
+===2.1.3 Modeling RM3 in WEC-Sim===
 In this section,  we provide a step by step tutorial on how to set up and run the RM3 simulation in WEC-Sim. We have also created a supplemental RM3 WEC-Sim Tutorial Video to demonstrate how to set up and run the RM3 simulation in WEC-Sim. The tutorial video is included in the WEC-Sim code download package under the documentation folder. 
 
 All WEC-Sim models consist of a input file (<code>wecSimInputFile.m</code>), and a Simulink model file (<code>RM3.slx</code>). To run the WEC-Sim simulation, the user needs to provide results from the frequency-domain BEM solver, to populate the WEC-Sim hydrodynamic coefficients. The BEM hydrodynamic results were pregenerated using WAMIT. The WAMIT output file corresponds to the <code>rm3.out</code> file, contained in the hydroData subfolder. Note that all the hydrodynamic coefficients MUST be output at the center of gravity. In addition, the user needs to specify the 3-D geometry file in the form of a <code><STL file name>.stl</code> file with the origin of the coordinate system at the center of gravity for the WEC-Sim visualizations. For the RM3 run consisting of a buoy and a spar plate, these files correspond to the <code>float.stl</code> and <code>plate.stl</code> files, respectively, which are located in the geometry subfolder.
 
-===RM3 Simulink Model.slx===
+====RM3 Simulink Model.slx====
 The first step to initiate a WEC-Sim simulation is to create the Simulink model file by dragging and dropping blocks from the WEC-Sim library into the <code><WEC model name>.slx</code> file. 
 
 *Step 1: Place two <code>Rigid Body</code> blocks from the WEC-Sim library in the Simulink model file, one for each RM3 rigid body, as shown in the figure below. 
@@ -41,7 +41,7 @@ The first step to initiate a WEC-Sim simulation is to create the Simulink model 
 
 When setting up a WEC-Sim model, it is important to note the base and follower frames. For example, for the constraint between the plate and the seabed, the seabed should be defined as the base because it is the Global Reference Frame.  Similarly, for the PTO between the float and the plate, the plate should be defined as the base.
 
-===RM3 MATLAB Input File===
+====RM3 MATLAB Input File====
 In this section, we define the WEC-Sim MATLAB input file for the RM3 model. Each of the lines are commented to explain the purpose of the defined parameters. For the RM3 model, the user must define the simulation parameters, body properties, PTO, and constraint definitions. The specified input parameters for RM3 are shown in the figure below.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3wecSimInputFile.jpg]]
@@ -51,21 +51,23 @@ Once the WEC-Sim Simulink model is set up and the RM3 properties are defined in 
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_WECSim_GUI.JPG]]
 
-===2.2 - Oscillating Surge-Pitch Device (Regular Waves)===
+==2.2 - Oscillating Surge-Pitch Device (in regular waves)==
 
-====2.2.1 Geometry Definition====
+===2.2.1 Geometry Definition===
 As the second application of the WEC-Sim code, the oscillating surge WEC (OSWEC) device. We selected the OSWEC because its design is fundamentally different from the RM3. This is critical because WECs span an extensive design space, and it is important to model devices in WEC-Sim that operate under different principles.  The OSWEC is fixed to the ground and has a flap that is connected through a hinge to the base that restricts the flap to pitch about the hinge. The full-scale dimensions of the OSWEC and the mass properties are shown in the figure and table below.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_Geom.JPG]]
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_MassProps.JPG]]
 
-====2.2.2 Modeling OSWEC in WEC-Sim====
+===2.2.2 Hydrodynamic Data Pre-Processing===
+
+===2.2.3 Modeling OSWEC in WEC-Sim===
 In this section, we provide a step by step tutorial on how to set up and run the OSWEC simulation in WEC-Sim. 
 
 All WEC-Sim models consist of a input file (<code>wecSimInputFile.m</code>), and a Simulink model file (<code>OSWEC.slx</code>). The BEM hydrodynamic results were also pregenerated using WAMIT. The WAMIT output file corresponds to the <code>oswec.out</code> file, contained in the wamit subfolder. In addition, the user needs to specify the 3-D geometry file in the form of a <code><WEC model name>.stl</code> file about the center of gravity for the WEC-Sim visualizations. For the OSWEC run consisting of a flap and a base, these files correspond to the <code>flap.stl</code> and <code>base.stl</code> files, respectively, which are located in the geometry subfolder.
 
-=====OSWEC Simulink Model File=====
+====OSWEC Simulink Model File====
 The first step to set up a WEC-Sim simulation is to populate the Simulink model file by dragging and dropping blocks from the WEC-Sim library into the </code><WEC model name>.slx</code> file. 
 
 *Step 1: Place two <code>Rigid Body</code> blocks from the WEC-Sim library in the Simulink model file, one for each OSWEC rigid body, as shown in the figure below. 
@@ -90,7 +92,7 @@ The first step to set up a WEC-Sim simulation is to populate the Simulink model 
 
 When setting up a WEC-Sim model, it is important to note the base and follower frames. For example, for the constraint between the base and the seabed, the seabed should be defined as the base because it is the Global Reference Frame.
 
-=====OSWEC MATLAB Input File=====
+====OSWEC MATLAB Input File====
 In this section, the WEC-Sim MATLAB input file, <code>wecSimInputFile.m</code>, for the OSWEC model is defined. Each of the lines are commented to explain the purpose of the defined parameters. For the OSWEC model, the user must define the simulation parameters, body properties, PTO, and constraint definitions. Each of the specified parameters for OSWEC are defined below.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWECwecSimInputFile.png]]
