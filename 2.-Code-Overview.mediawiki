@@ -92,7 +92,7 @@ For example, the viscous drag can be specified by entering the (nondimensional) 
 
 ==2.3.4 constraintClass ==
 The constraint class (<code>constraintClass</code>) is used to connect bodies to the Global Reference Frame. The constraint variable should be initiated by entering the following command in the WEC-Sim input file:
-                    constraint(<#>)=constraintClass('<constraint name>');
+                 constraint(<#>)=constraintClass('<constraint name>');
 For rotational constraint (i.e., pitch), the user also needs to specify its location of the rotational
 joint with respect to the global reference frame in the <code>constraint(<#>).loc</code> variable
 
@@ -100,10 +100,9 @@ joint with respect to the global reference frame in the <code>constraint(<#>).lo
 The pto object extracts power from body motion with respect to a xed reference frame or
 another body. The pto objects can also constrain motion to certain degrees of freedom. The
 pto variable should be initiated by entering
-                    pto(<pto number>)=ptoClass('<pto name>');
+                pto(<#>)=ptoClass('<pto name>');
 For rotational ptos (Local RY), the user also needs to set its location. The users also
-have the option to specify the damping (pto(<pto number>).c) and stiness (pto(<pto
-number>).k) values to represent the PTO system. Both have a default value of 0, and the
-users can overwrite the default values in the input le. For example, the users can specify a
+have the option to specify the damping (pto(<#>).c) and stiffness (pto(<#>).k) values to represent the PTO system. Both have a default value of 0, and the
+users can overwrite the default values in the input file. For example, the users can specify a
 damping value by entering the following:
                     pto(<pto number>).c=<pto damping value>;
