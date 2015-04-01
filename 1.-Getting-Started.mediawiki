@@ -65,11 +65,27 @@ Table below shows the default file structure for WEC-Sim. All the necessary file
 |}
 
 ===3.2.2 Steps To Run WEC-Sim===
-The overview of the WEC-Sim work flow is shown in Figure 3.2. We describe the steps in setting up and running a WEC-Sim simulations in the following:
+The overview of the WEC-Sim work flow is shown in the figure below. We describe the steps in setting up and running a WEC-Sim simulations in the following:
+
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Getting_Started/WECSimWorkflow.png]]
 
 ====Step 1: Pre-Processing====
 Run WAMIT to generate the hydrodynamic coefficients for each body of the WEC device. WEC-Sim will read the WAMIT-generated hydrodynamic coefficients from the WAMIT out- put file (<wamit file name>.out). To ensure that WEC-Sim uses the correct hydrodynamic coefficients to model the WEC system, the center of gravity for each body MUST be at the origin of the body coordinate system (XBODY) in WAMIT. Note that the current version of WEC-Sim does not account for the multidirectional wave heading and WEC-Sim will use whatever wave heading was modeled in WAMIT. More details on WAMIT setup are given in the WAMIT User Manual<ref>wamit</ref>.
 
 Next the user must create representations of the WEC bodies in the STL file format. The STL files are used to visualize the WEC bodies in the WEC-Sim/MATLAB graphical user interface.
 
-[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Getting_Started/WECSimWorkflow.png]]
+====Step 2: Build Device Simulink/SimMechanics Model====
+Next, the user must build the device model using the Simulink/SimMechanics toolboxes and the WEC-Sim Library (see Chapter 4). Figure 3.3 shows an example of a a two-body point absorber modeled in Simulink/SimMechanics.
+
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Getting_Started/exampleWecModel.png]]
+
+====Step 3: Create WEC-Sim Input File====
+A WEC-Sim input file needs to be created in the case directory, and it MUST be named <code>wecSimInputFile.m</code>. An example of the input file for a two-body point absorber is shown in the following figure. In the input file, the simulation settings, sea state, body mass properties, PTO, and constraints are specified. In addition, users MUST specify the Simulink/SimMechanics model file name in the <code>wecSimInputFile.m</code>, which is
+                  simu.simMechanicsFile=’<WEC Model Name>.slx’.
+
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Getting_Started/runWECSim_mod.png]]
+
+====Step 4: Execute WEC-Sim====
+Finally, execute the simulation by running the wecSim command from the MATLAB Command Window. The wecSim command must be executed in the WEC-Sim case directory where the <code>wecSimInputFile.m</code> is located.
+
+Node: WEC-Sim simulations should always be executed from the MATLAB Command Window and not from the Simulink/SimMechanics model. This ensures that the correct variables are in the MATLAB workspace during simulation.
