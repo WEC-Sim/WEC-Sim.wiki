@@ -1,34 +1,34 @@
 This section provides a description of the WEC-Sim source code and its structure. The WEC-Sim source code is a series of MATLAB m-files that read the user input data, perform preprocessing calculations, and run the Simulink/SimMechanics time-domain simulations.
 
-=5.1 Units=
+=2.1 Units=
 All units within WEC-Sim are in the MKS (meters-kilograms-seconds system) and angular measurements are specified in radians unless otherwise specified.
 
-=5.2 WEC-Sim Input File =
+=2.2 WEC-Sim Input File =
 The WEC-Sim input file, <code>wecSimInputFile.m</code> is required for each run. The input file MUST be placed inside the case directory for the run and MUST be named <code>wecSimInputFile.m</code>. The input file contains information needed to run WEC-Sim simulations. Descriptions of the four primary functions the WEC-Sim input file serves will be given in the following sections. Example <code>wecSimInputFile.m</code> files are provided in the [https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section], and are also provided in the WEC-Sim source code in the applications folder.
 
-==5.2.1 Simulation Class Parameters==
-Within the input file, the user specifies simulation parameters, such as simulation duration and time step. As shown in Figure 5.1, simulation parameters are specified within the simu variable, which is a member of the simulationClass. Users also specify the name of the Simulink/SimMechanics WEC model within the simu variable. The simulation parameters that are available for the user to set within the simulationClass are described in more detail in Section 5.3.1.
+==2.2.1 Simulation Class Parameters==
+Within the input file, the user specifies Simulation Class parameters using the <code>sim</code> object. Simulation Class parameters include simulation start time <code>simu.startTime</code>, end time <code>simu.endTime</code>, time step <code>simu.dt</code>. All Simulation Class parameters are specified within the <code>simu</code> variable (a member of the <code>simulationClass</code>). Users also specify the name of the Simulink/SimMechanics WEC model within the simu variable. The simulation parameters that are available for the user to set within the simulationClass are described in more detail in Section 5.3.1.
 
-==5.2.2 Body Class Parameters==
+==2.2.2 Body Class Parameters==
 WEC-Sim assumes that every WEC devices is composed of rigid bodies that are exposed to wave forces. For each body, users MUST specify body properties within the body variable in the input file, including mass, moment of inertia, center of gravity, and the WAMIT files that describe the hydrodynamic properties (see Figure 5.1). The body parameters that are available for the user to set within the bodyClass are described in more detail in Section 5.3.2.
 
-==5.2.3 Wave Class Parameters==
+==2.2.3 Wave Class Parameters==
 Within the input file, users MUST provide information on the wave condition for the simu- lation. The user MUST specify the wave condition within the waves variable. The options that are available for the user to set within the waveClass are discussed in more detail in Section 5.3.3.
 
-==5.2.4 PTO and Constraint Class Parameters==
+==2.2.4 PTO and Constraint Class Parameters==
 Power Take-Off (PTO) and Constraint blocks connect WEC bodies to each other (and possibly to the seabed). The properties of the PTO and constraint are defined within pto variable and constraint variable, respectively. The options that are available for the user to specify are described in more detail in Sections 5.3.4 and 5.3.5 .
 
-=5.3 WEC-Sim Code Structure=
+=2.3 WEC-Sim Code Structure=
 All data that are needed for a WEC-Sim simulation are contained within simu, body, waves, pto and constraint variables that are instances of the simulationClass, bodyClass, wavesClass, and jointClass objects, respectively. These objects are created in MAT- LAB classes. The user can interact with these variables within the WEC-Sim input file, wecSimInputFile.m, (see Figure 5.1). The remainder of this section describes the data within the WEC-Sim objects and how to interact with the objects to set relevant simulation input parameters. Examples of using WEC-Sim to simulate WEC devices and input files are described in Chapter 6.
 
-==5.3.1 simulationClass==
+==2.3.1 simulationClass==
 
 The simulationClass contains the simulation parameters and solver settings needed to exe- cute WEC-Sim. The user can set the relevant simulation properties in the wecSimInputFile.m. The user MUST specify the name of the Simulink/SimMechanics WEC model, which can be set by entering the following command in the input file
                   simu.simMechanicsFile=’<WEC Model Name>.slx’;
 By doing nothing, users have the option of accepting the default values for all the other simulation parameters. Available simulation properties and the default values for each, shown in Figure 5.2, can be explored further by typing doc simulationClass from within the MATLAB Command Window. The users can also specify simulation parameters and solver settings in the input file to overwrite the default values. For example, the end time of a simulation can be set by entering the following command
                   simu.endTime = <user specified end time>
 
-==5.3.2 bodyClass==
+==2.3.2 bodyClass==
 The bodyClass object contains the mass and hydrodynamic properties of each body that comprises the WEC device being simulated. Each body must have a bodyClass initiated in the input file. we recommend that these body objects be named body(<body number>) as shown in the input file in Figure 5.1. Each body object MUST be initiated by entering the command
                   body(<body number>)=bodyClass(’<body name>’),
 Users can specify the mass and hydrodynamic properties after the body object is initiated for each body. Note that the hydroDataType, hydroDataLocation, mass, cg, momOfInertia and geometry parameters all have to be specified for each body as shown in Figure 5.1.
@@ -36,7 +36,7 @@ The users have the option of accepting the default values for the remaining body
                     body(<body number>).cd= [0 0 1.3 0 0 0],
             body(<body number>).characteristicArea= [0 0 100 0 0 0],
 
-==5.3.3 waveClass==
+==2.3.3 waveClass==
 The waveClass contains all the information that defines the wave conditions for the time- domain simulation. Specifically, Table 5.1 lists the types of wave environment that is supported by WEC-Sim.
 
 * No waves (waves.type=’noWave’): It is the wave type for running simulations with- out waves and using constant added mass and radiation damping coefficients. Ac- cordingly, the user must still run WAMIT before executing WEC-Sim. In addition, users MUST specify the period from which the hydrodynamic coefficients are selected by setting the waves.noWaveHydrodynamicCoeffT variable. This option is typically used for decay tests for comparison with analytical solutions that use given radiation added-mass and damping coefficients.
@@ -56,5 +56,5 @@ The user-defined wave spectrum must be defined with the wave frequency (Hz) in t
 Note that, by default, the random wave phase for irregular waves are generated arbitrarily (waves.randPreDefined=0). If the user specifies waves.randPreDefined=1 in the input file, the random phase of the waves will be generated using the rand function in MATLAB with a seed value of 1. This gives the user an option to generate the same random wave every time if needed.
 Typing doc waveClass from the MATLAB Command Window provides more information on the class functionality and the available wave properties are shown and described in Figure 5.4.
 
-==5.3.4 constraintClass==
-==5.3.5 ptoClass==
+==2.3.4 constraintClass==
+==2.3.5 ptoClass==
