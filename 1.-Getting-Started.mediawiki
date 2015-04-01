@@ -1,7 +1,7 @@
 The WEC-Sim source code is written in [http://www.mathworks.com/products/matlab/ MATLAB], and the BEM preprocessors are written in Python. Running the WEC-Sim code requires users to install MATLAB, the MATLAB toolboxes listed in the Table below, Python, and the WEC-Sim source code. WEC-Sim was developed in MATLAB R2014b; this is the version of MATLAB that is supported by WEC-Sim.
 
 {| class="wikitable"
-|+MATLAB software required to run WEC-Sim.
+|+MATLAB software required to run WEC-Sim
 |-
 ! Matlab Package
 ! Recommended Version
@@ -41,19 +41,23 @@ This section gives an overview of the WEC-Sim work flow and how to run WEC-Sim. 
 Table below shows the default file structure for WEC-Sim. All the necessary files for running WEC-Sim are located within a user defined folder, referred to herein as the WEC-Sim case folder or case directory.
 
 {| class="wikitable"
-|+MATLAB software required to run WEC-Sim.
+|+Default files names and their locations
 |-
-! Matlab Package
-! Recommended Version
+! 
+! File name
+! Location
 |-
-| MATLAB
-| R2014b Version 8.4
+| Input file
+| <code>wecSimInputFile.m</code>
+| Case directory
 |-
-| Simulink
-| R2014b Version 8.4
+| WEC Model
+| <code><WEC Model Name>.slx</code>
+| Case directory
 |-
-| SimMechanics
-| R2014b Version 4.5
+| Hydrodynamic Data
+| <code><hydro-data name>.hd5</code>
+| Hydro-data directory
 |-
 | Simscape
 | R2014b Version 3.12
