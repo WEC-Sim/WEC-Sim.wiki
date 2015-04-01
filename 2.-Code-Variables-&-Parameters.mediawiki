@@ -73,12 +73,16 @@ Note: By default, the phase for irregular waves (irregular and irregularImport) 
 This gives the user an option to generate the same "random" wave time-series as needed (the default for random phase is <code>waves.randPreDefined=0</code>). 
 
 ==2.3.3 bodyClass ==
-The bodyClass object contains the mass and hydrodynamic properties of each body that comprises the WEC device being simulated. Each body must have a bodyClass initiated in the input file. we recommend that these body objects be named body(<body number>) as shown in the input file in Figure 5.1. Each body object MUST be initiated by entering the command
-                  body(<body number>)=bodyClass(’<body name>’),
-Users can specify the mass and hydrodynamic properties after the body object is initiated for each body. Note that the hydroDataType, hydroDataLocation, mass, cg, momOfInertia and geometry parameters all have to be specified for each body as shown in Figure 5.1.
+The body class (<code>bodyClass</code>) contains the mass and hydrodynamic properties of each body that comprises the WEC being simulated. Each body must have an iteration of the body class initiated in the input file. It is recommended that body objects are named body(<body number>). Each body object MUST be initiated by entering the following command in the WEC-Sim input file:
+                  body(<body number>)=bodyClass(’<body name>’);
+Users can specify the mass and hydrodynamic properties for each after the body object is initiated. Each body must have an iteration of the body class initiated, and have the following parameters defined (ex: for body(1):
+<code>body(1).hydroDataType</code>, <code>body(1).hydroDataLocation</code>, <code>body(1).mass</code>, <code>body(1).cg</code>, <code>body(1).momOfInertia</code> and geometry parameters all have to be specified for each body as shown in Figure 5.1.
 The users have the option of accepting the default values for the remaining body parameters by doing nothing or specify their own values. The options available within the bodyClass are shown in Figure 5.3. For example, the viscous drag can be specified by entering the viscous drag coefficient (nondimensional) and the projected characteristic area (in m2) in vector format the input file as follows,
                     body(<body number>).cd= [0 0 1.3 0 0 0],
             body(<body number>).characteristicArea= [0 0 100 0 0 0],
+
+Typing the following command in the MATLAB Command Window provides more information on the body class functionality, available wave parameters, and default values:
+                  doc bodyClass
 
 ==2.3.4 constraintClass ==
 ==2.3.5 ptoClass ==
