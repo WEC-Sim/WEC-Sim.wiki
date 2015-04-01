@@ -54,12 +54,12 @@ In this section, we define the WEC-Sim MATLAB input file for the RM3 model. Each
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3wecSimInputFile.jpg]]
 
-===WEC-Sim Simulation===
+===Simulation===
 Once the WEC-Sim Simulink model is set up and the RM3 properties are defined in the MATLAB input file, the user can then run the RM3 model in WEC-Sim by running the <code>wecSim</code> command from the MATLAB Command Window. The figure below shows the final RM3 Simulink model and the WEC-Sim GUI during the simulation.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_WECSim_GUI.JPG]]
 
-===WEC-Sim Outputs and Postprocessing===
+===Outputs and Postprocessing===
 This example has a <code>userDefinedFunctions.m</code> which plots different forces and responses. The user is encouraged to modify this file. Additionally, after the WEC-Sim run is done, the user has access to the <code>output</code> variable in the workspace which contains all the simulation outputs.
 
 ===Running Different Wave Cases===
