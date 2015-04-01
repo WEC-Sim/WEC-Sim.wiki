@@ -9,8 +9,8 @@ The WEC-Sim input file (<code>wecSimInputFile.m</code>) is required for each run
 ==2.2.1 Simulation Class==
 Within the input file, users specify simulation class (<code>simulationClass</code>) parameters using the <code>simu</code> object. Simulation class parameters include simulation start time (<code>simu.startTime</code>), end time (<code>simu.endTime</code>), and time step (<code>simu.dt</code>). Users also specify the name of the Simulink/SimMechanics WEC model within the <code> simu.simMechanicsFile</code> variable. All simulation class parameters are specified as variables within the <code>simu</code> object (as members of the <code>simulationClass</code>).The simulation parameters that are available for the user to set within the simulation class are described in more detail in Section 2.3.1.
 
-==2.2.2 Waves Class==
-Within the input file, users MUST specify waves class (<code>wavesClass</code>) parameters defining wave conditions for the simulation using the <code>waves</code> object. The user MUST specify the wave condition within the waves variable. The options that are available for the user to set within the waves class are discussed in more detail in Section 2.3.2.
+==2.2.2 Wave Class==
+Within the input file, users MUST specify wave class (<code>waveClass</code>) parameters defining wave conditions for the simulation using the <code>waves</code> object. The user MUST specify the wave condition within the waves variable. The options that are available for the user to set within the wave class are discussed in more detail in Section 2.3.2.
 
 ==2.2.3 Body Class==
 Within in the input file, users MUST specify body class (<code>bodyClass</code>) parameters using the <code>body</code> object for each body. WEC-Sim assumes that every WEC is composed of rigid bodies exposed to wave forcing. For each body, users MUST specify body properties within the body class in the input file. Body class parameters include mass (<code>body(1).mass</code>), moment of inertia (<code>body(1).momOfInertia</code>), center of gravity (<code>body(1).cg</code>), and the WAMIT files that describe the hydrodynamic properties (refer to sample input file in [https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section]). The body parameters that are available for the user to set within the body class are described in more detail in Section 2.3.3.
@@ -22,30 +22,38 @@ WEC-Sim constraint blocks connect WEC bodies to on another other (and possibly t
 WEC-Sim Power Take-Off (PTO) blocks connect WEC bodies to one other (and possibly to the seabed) by constraining DOFs and applying linear damping and stiffness. The properties of the PTO class (<code>ptoClass</code>) are defined in the <code>pto</code> object. The parameters available for user specification are described in Section 2.3.5.
 
 =2.3 WEC-Sim Object Parameters=
-All information required to run WEC-Sim simulations is contained within the simu, waves, body, pto, and constraint objects (instances of the simulationClass, wavesClass, bodyClass, constraintClass and ptoClass).  The user can interact with these variables within the WEC-Sim input file (<code>wecSimInputFile.m</code>). The remainder of this section describes the parameters defined within the WEC-Sim objects, and how to interact with the WEC-Sim objects to define input parameters. 
+All information required to run WEC-Sim simulations is contained within the simu, waves, body, pto, and constraint objects (instances of the simulationClass, waveClass, bodyClass, constraintClass and ptoClass).  The user can interact with these variables within the WEC-Sim input file (<code>wecSimInputFile.m</code>). The remainder of this section describes the parameters defined within the WEC-Sim objects, and how to interact with the WEC-Sim objects to define input parameters. 
 
 ==2.3.1 simulationClass ==
 
 The simulation class (<code>simulationClass</code>) contains the simulation parameters and solver settings needed to execute the WEC-Sim code. Users can set relevant simulation properties in the <code>wecSimInputFile.m</code>. Users MUST specify the name of the Simulink/SimMechanics WEC model, which can be set by entering the following command in the input file:
                  simu.simMechanicsFile=’<WEC Model Name>.slx’;
-The WEC-Sim code has default values defined for all the other simulation parameters. Available simulation properties and the default values can be found by typing the following command in the MATLAB Command Window: 
+The WEC-Sim code has default values defined for all the other simulation parameters. Available simulation parameters and the default values can be found by typing the following command in the MATLAB Command Window: 
                  <code>doc simulationClass</code> 
 These default values can be overwritten by the user, as demonstrated in the [https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section]. For example, the end time of a simulation can be set by entering the following command:
                   simu.endTime = <user specified end time>;
 
 ==2.3.2 waveClass ==
-The waveClass contains all the information that defines the wave conditions for the time- domain simulation. Specifically, Table 5.1 lists the types of wave environment that is supported by WEC-Sim.
+The wave class (<code>waveClass</code>) contains all the information that defines the wave conditions for the time-domain simulation. The table below lists the types of wave environments that are currently supported by WEC-Sim.
 
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/waveClass.jpg]]
+
+===2.3.2.1 noWave ===
 * No waves (waves.type=’noWave’): It is the wave type for running simulations with- out waves and using constant added mass and radiation damping coefficients. Ac- cordingly, the user must still run WAMIT before executing WEC-Sim. In addition, users MUST specify the period from which the hydrodynamic coefficients are selected by setting the waves.noWaveHydrodynamicCoeffT variable. This option is typically used for decay tests for comparison with analytical solutions that use given radiation added-mass and damping coefficients.
 
+===2.3.2.2 noWaveCIC ===
 * No waves with convolution integral calculation (waves.type=’noWaveCIC’): The wave type is the same as noWave, except the radiation forces are calculated using the convolution integral and the infinite frequency added mass.
 
+===2.3.2.3 regular ===
 *Regular waves (waves.type=’regular’): It is the wave type for running simulations using regular waves with constant added mass and radiation damping coefficients. Wave period wave.T and wave height wave.H need to be specified in the input file. Using this option, we assume that the system dynamic response is in sinusoidal steady- state form, where constant added mass and damping coefficients are used and the convolution integral is NOT used to calculate wave radiation forces.
 
+===2.3.2.4 regularCIC ===
 * Regular waves with convolution integral (waves.type=’regularCIC’): The wave type is the same as waves.type=’regular’, except the radiation forces are calculated using the convolution integral and the infinite frequency added mass.
 
+===2.3.2.5 irregular ===
 * Irregular waves (waves.type=’irregular’): It is the wave type for irregular wave simulations using given wave spectrum. Significant wave height wave.H, peak period wave.T and wave spectrum type (waves.spectrumtype) need to be specified in the input file. The available wave spectrum options are listed in Table 5.2.
 
+===2.3.2.6 irregularImport ===
 * Irregular waves with user-defined spectrum (waves.type=’irregularImport’): It is the wave type for irregular wave simulations using user-defined wave spectrum. Users need to specify the wave spectrum file name in input file as follows,
                  waves.spectrumDataFile=’<wave spectrum file>.txt’,
 The user-defined wave spectrum must be defined with the wave frequency (Hz) in the first row, and the spectral energy density m2/H_z in the second row. An example of which is given in the ndbcBuoyData.txt file in the applications folder of the WEC-Sim download. This format can be copied directly from NDBC buoy data. For more infor- mation on NDBC buoy data measurement descriptions, please refer to NDBC website at http://www.ndbc.noaa.gov/measdes.shtml.
