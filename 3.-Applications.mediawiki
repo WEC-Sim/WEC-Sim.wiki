@@ -25,7 +25,7 @@ All WEC-Sim models consist of a input file (<code>wecSimInputFile.m</code>), and
 * One or several hydro dynamic data file(s), <code>.h5</code> 
 * Optional user defined postprocessing file, <code>.m</code>
 
-===RM3 Simulink Model.slx===
+===Simulink Model.slx===
 The first step to initiate a WEC-Sim simulation is to create the Simulink model file by dragging and dropping blocks from the WEC-Sim library into the <code><WEC model name>.slx</code> file. 
 
 *Step 1: Place two <code>Rigid Body</code> blocks from the WEC-Sim library in the Simulink model file, one for each RM3 rigid body, as shown in the figure below. 
@@ -50,18 +50,21 @@ The first step to initiate a WEC-Sim simulation is to create the Simulink model 
 
 When setting up a WEC-Sim model, it is important to note the base and follower frames. For example, for the constraint between the plate and the reference frame should be the base because the plate moves relative to it.  Similarly, for the PTO between the float and the plate, the plate should be defined as the base and the float as the follower.
 
-===RM3 MATLAB Input File===
+===Input File===
 In this section, we define the WEC-Sim MATLAB input file for the RM3 model. Each of the lines are commented to explain the purpose of the defined parameters. For the RM3 model, the user must define the simulation parameters, body properties, PTO, and constraint definitions. The specified input parameters for RM3 are shown in the figure below.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3wecSimInputFile.jpg]]
 
-===RM3 WEC-Sim Simulation===
+===WEC-Sim Simulation===
 Once the WEC-Sim Simulink model is set up and the RM3 properties are defined in the MATLAB input file, the user can then run the RM3 model in WEC-Sim by running the <code>wecSim</code> command from the MATLAB Command Window. The figure below shows the final RM3 Simulink model and the WEC-Sim GUI during the simulation.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_WECSim_GUI.JPG]]
 
-===RM3 WEC-Sim Outputs and Postprocessing===
+===WEC-Sim Outputs and Postprocessing===
 This example has a <code>userDefinedFunctions.m</code> which plots different forces and responses. The user is encouraged to modify this file. Additionally, after the WEC-Sim run is done, the user has access to the <code>output</code> variable in the workspace which contains all the simulation uotputs.
+
+===Running Different Wave Cases===
+
 
 =3.2 - Oscillating Surge-Pitch Device=
 
@@ -113,11 +116,3 @@ In this section, the WEC-Sim MATLAB input file, <code>wecSimInputFile.m</code>, 
 Once the WEC-Sim Simulink model is set up and the OSWEC properties are defined in the MATLAB input file, the user can then run the OSWEC model in WEC-Sim by running the <code>wecSim</code> command from the MATLAB Command Window..  The figure below shows the final OSWEC Simulink model and the WEC-Sim GUI showing the OSWEC during the simulation. For more information on using WEC-Sim to model the OSWEC device, refer to <ref>y._yu_development_2014</ref> and <ref>y._yu_design_2014</ref>.
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_WECSim_GUI.JPG]]
-
-=3.3 - WEC-Sim Test Cases=
-
-==3.3.1 RM3 Test Case (Regular Waves)==
-
-==3.3.2 RM3 Test Case (Irregular Waves)==
-
-==3.3.3 OSWEC Test Case (Regular Waves)==
