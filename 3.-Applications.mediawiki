@@ -16,13 +16,13 @@ The hydrodynamic data for each body must be supplied in ''hdf5'' format. The hyd
 ==3.1.3 Modeling RM3 in WEC-Sim==
 In this section,   a step by step tutorial on how to set up and run the RM3 simulation in WEC-Sim is provided. 
 
-All WEC-Sim models consist of a input file (<code>wecSimInputFile.m</code>), and a Simulink model file (<code>RM3.slx</code>). To run the WEC-Sim simulation, the user needs to provide results from the frequency-domain BEM solver, to populate the WEC-Sim hydrodynamic coefficients. These results must be provided in the form of one or several  <code>*.h5</code> file(s) as described in Section 3.1.2. The user also needs to specify the 3-D geometry file for each body  in the form of a <code>*.stl</code> file with the origin of the coordinate system at the center of gravity. this is used for the WEC-Sim visualization. For the RM3 run consisting of a buoy and a spar plate, these files correspond to the <code>float.stl</code> and <code>plate.stl</code> files, respectively, which are located in the geometry directory. Additionally the user has the option of supplying a <code>userDefinedFunctions.m</code> file for post-processing immediately after the WEC-Sim run is complete. In summary, the files needed to run a WEC-Sim case are the following:
+All WEC-Sim models consist of a input file (<code>wecSimInputFile.m</code>), and a Simulink model file (<code>RM3.slx</code>). To run the WEC-Sim simulation, the user needs to provide results from the frequency-domain BEM solver, to populate the WEC-Sim hydrodynamic coefficients. These results must be provided in the form of one or several  <code>*.h5</code> file(s) as described in Section 3.1.2. The user also needs to specify the 3-D geometry file for each body  in the form of a <code>*.stl</code> file with the origin of the coordinate system at the center of gravity. this is used for the WEC-Sim visualization. For the RM3 run consisting of a buoy and a spar plate, these files correspond to the <code>float.stl</code> and <code>plate.stl</code> files respectively. The RM3 <code>*.stl</code> files are located in the ''/geometry'' directory. Additionally users have the option of supplying a <code>userDefinedFunctions.m</code> file for post-processing immediately after the WEC-Sim run is complete. In summary, the files needed to run a WEC-Sim case are the following:
 
-* Input file, <code>.m</code>
-* Simulink model, <code>.slx</code>
-* Geometry file for each body, <code>.stl</code>
-* One or several hydro dynamic data file(s), <code>.h5</code> 
-* Optional user defined postprocessing file, <code>.m</code>
+* Input file: <code>wecSimInputFile.m</code>
+* Simulink model: <code>rm3.slx</code>
+* Geometry file for each body: <code>float.stl</code> and <code>plate.stl</code>
+* Hydrodynamic data file(s): <code>.rm3h5</code> 
+* Optional user defined postprocessing file: <code>userDefinedFunctions.m</code>
 
 ===Simulink Model.slx===
 The first step to initiate a WEC-Sim simulation is to create the Simulink model file by dragging and dropping blocks from the WEC-Sim library into the <code><WEC model name>.slx</code> file. 
