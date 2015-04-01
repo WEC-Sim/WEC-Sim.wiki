@@ -1,0 +1,19 @@
+==5.1 Units==
+
+==5.2 WEC-SimInputFile==
+
+===5.2.1 Specification of Simulation Parameters===
+
+===5.2.2 Specification of Body Parameters===
+
+===5.2.3 Specification of Wave Parameters===
+
+===5.2.4 Specification of Power Take-Off and Constraint Parameters===
+
+==5.3 WEC-SimCode==
+
+===5.3.1 simulationClass=== 
+===5.3.2 bodyClass===
+===5.3.3 waveClass===
+===5.3.4 constraintClass===
+===5.3.5 ptoClass===
