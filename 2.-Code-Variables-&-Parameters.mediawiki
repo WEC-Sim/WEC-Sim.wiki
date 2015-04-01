@@ -29,6 +29,32 @@ By doing nothing, users have the option of accepting the default values for all 
                   simu.endTime = <user specified end time>
 
 ===5.3.2 bodyClass===
+The bodyClass object contains the mass and hydrodynamic properties of each body that comprises the WEC device being simulated. Each body must have a bodyClass initiated in the input file. we recommend that these body objects be named body(<body number>) as shown in the input file in Figure 5.1. Each body object MUST be initiated by entering the command
+                  body(<body number>)=bodyClass(’<body name>’),
+Users can specify the mass and hydrodynamic properties after the body object is initiated for each body. Note that the hydroDataType, hydroDataLocation, mass, cg, momOfInertia and geometry parameters all have to be specified for each body as shown in Figure 5.1.
+The users have the option of accepting the default values for the remaining body parameters by doing nothing or specify their own values. The options available within the bodyClass are shown in Figure 5.3. For example, the viscous drag can be specified by entering the viscous drag coefficient (nondimensional) and the projected characteristic area (in m2) in vector format the input file as follows,
+                    body(<body number>).cd= [0 0 1.3 0 0 0],
+            body(<body number>).characteristicArea= [0 0 100 0 0 0],
+
 ===5.3.3 waveClass===
+The waveClass contains all the information that defines the wave conditions for the time- domain simulation. Specifically, Table 5.1 lists the types of wave environment that is supported by WEC-Sim.
+
+* No waves (waves.type=’noWave’): It is the wave type for running simulations with- out waves and using constant added mass and radiation damping coefficients. Ac- cordingly, the user must still run WAMIT before executing WEC-Sim. In addition, users MUST specify the period from which the hydrodynamic coefficients are selected by setting the waves.noWaveHydrodynamicCoeffT variable. This option is typically used for decay tests for comparison with analytical solutions that use given radiation added-mass and damping coefficients.
+
+* No waves with convolution integral calculation (waves.type=’noWaveCIC’): The wave type is the same as noWave, except the radiation forces are calculated using the convolution integral and the infinite frequency added mass.
+
+*Regular waves (waves.type=’regular’): It is the wave type for running simulations using regular waves with constant added mass and radiation damping coefficients. Wave period wave.T and wave height wave.H need to be specified in the input file. Using this option, we assume that the system dynamic response is in sinusoidal steady- state form, where constant added mass and damping coefficients are used and the convolution integral is NOT used to calculate wave radiation forces.
+
+* Regular waves with convolution integral (waves.type=’regularCIC’): The wave type is the same as waves.type=’regular’, except the radiation forces are calculated using the convolution integral and the infinite frequency added mass.
+
+* Irregular waves (waves.type=’irregular’): It is the wave type for irregular wave simulations using given wave spectrum. Significant wave height wave.H, peak period wave.T and wave spectrum type (waves.spectrumtype) need to be specified in the input file. The available wave spectrum options are listed in Table 5.2.
+
+* Irregular waves with user-defined spectrum (waves.type=’irregularImport’): It is the wave type for irregular wave simulations using user-defined wave spectrum. Users need to specify the wave spectrum file name in input file as follows,
+                 waves.spectrumDataFile=’<wave spectrum file>.txt’,
+The user-defined wave spectrum must be defined with the wave frequency (Hz) in the first row, and the spectral energy density m2/H_z in the second row. An example of which is given in the ndbcBuoyData.txt file in the applications folder of the WEC-Sim download. This format can be copied directly from NDBC buoy data. For more infor- mation on NDBC buoy data measurement descriptions, please refer to NDBC website at http://www.ndbc.noaa.gov/measdes.shtml.
+
+Note that, by default, the random wave phase for irregular waves are generated arbitrarily (waves.randPreDefined=0). If the user specifies waves.randPreDefined=1 in the input file, the random phase of the waves will be generated using the rand function in MATLAB with a seed value of 1. This gives the user an option to generate the same random wave every time if needed.
+Typing doc waveClass from the MATLAB Command Window provides more information on the class functionality and the available wave properties are shown and described in Figure 5.4.
+
 ===5.3.4 constraintClass===
 ===5.3.5 ptoClass===
