@@ -105,6 +105,8 @@ pto variable should be initiated by entering the following command in the WEC-Si
                 pto(<#>) = ptoClass('<pto name>');
 For rotational ptos (Local RY), users also needs to specify the pto location. In the PTO class, users can also
 specify linear damping (<code>pto(<#>).c</code>) and stiffness (<code>pto(<#>).k/<code>) values to represent the PTO system (both have a default value of 0). Users can overwrite the default values in the input file, for example to specify a damping value by entering the following in the WEC-Sim input file:
+                    pto(<#>).c 
+= <pto damping value>;
                     pto(<#>).c = <pto damping value>;
 The available pto parameters, and default values defined in the pto class can be found by typing the following command in the MATLAB Command Window:
                   doc ptoClass
