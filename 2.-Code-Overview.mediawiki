@@ -8,7 +8,7 @@ is defned by the right-hand rule (as shown below).
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/coordinateSystem.png]]
 
-=2.2 WEC-Sim Input File Structure =
+=2.2 Input File Structure =
 The WEC-Sim input file (<code>wecSimInputFile.m</code>) is required for each run. The input file MUST be placed inside the case directory for the run and MUST be named <code>wecSimInputFile.m</code>. The input file contains information needed to run WEC-Sim simulations. Descriptions of the four primary functions the WEC-Sim input file serves will be given in the following sections. Example WEC-Sim input files are provided in the [https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section], and are also provided in the WEC-Sim source code in the applications folder.
 
 ==2.2.1 Simulation Class==
@@ -26,7 +26,7 @@ WEC-Sim constraint blocks connect WEC bodies to on another other (and possibly t
 ==2.2.4 PTO Class==
 WEC-Sim Power Take-Off (PTO) blocks connect WEC bodies to one other (and possibly to the seabed) by constraining DOFs and applying linear damping and stiffness. The properties of the PTO class (<code>ptoClass</code>) are defined in the <code>pto</code> object. The parameters available for user specification are described in Section 2.3.5.
 
-=2.3 WEC-Sim Object Parameters=
+=2.3 Input Parameters=
 All information required to run WEC-Sim simulations is contained within the simu, waves, body, pto, and constraint objects (instances of the simulationClass, waveClass, bodyClass, constraintClass and ptoClass).  The user can interact with these variables within the WEC-Sim input file (<code>wecSimInputFile.m</code>). The remainder of this section describes the parameters defined within the WEC-Sim objects, and how to interact with the WEC-Sim objects to define input parameters. 
 
 ==2.3.1 simulationClass ==
