@@ -147,15 +147,17 @@ The constraint class (<code>constraintClass</code>) is used to connect bodies to
 For rotational constraint (ex: pitch), the user also needs to specify its location of the rotational
 joint with respect to the global reference frame in the <code>constraint(<#>).loc</code> variable
 
-The available constraint parameters, and default values defined in the constraint class can be found by typing the following command in the MATLAB Command Window:
-                  doc constraintClass
+The available constraint parameters, and default values defined in the constraint class can be found by typing <code>doc constraintClass</code> in the MATLAB Command Window.
+
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/constraintClass.png]]
 
 ==2.3.5 ptoClass ==
-The pto class (<code>ptoClass</code>) extracts power from relative body motion with respect to a fixed reference frame or another body. The pto objects can also constrain motion to certain degrees of freedom (for example relative heave motion between the float and spar of a point absorber). The
-pto variable should be initiated by entering the following command in the WEC-Sim input file:
+The pto class (<code>ptoClass</code>) extracts power from relative body motion with respect to a fixed reference frame or another body. The pto objects can also constrain motion to certain degrees of freedom (for example relative heave motion between the float and spar of a point absorber). The pto variable should be initiated by entering the following command in the WEC-Sim input file:
                 pto(<#>) = ptoClass('<pto name>');
 For rotational ptos (Local RY), users also needs to specify the pto location. In the PTO class, users can also
 specify linear damping (<code>pto(<#>).c</code>) and stiffness (<code>pto(<#>).k</code>) values to represent the PTO system (both have a default value of 0). Users can overwrite the default values in the input file, for example to specify a damping value by entering the following in the WEC-Sim input file:
                  pto(<#>).c = <pto damping value>;
-The available pto parameters, and default values defined in the pto class can be found by typing the following command in the MATLAB Command Window:
-                  doc ptoClass
+The available pto parameters, and default values defined in the pto class can be found by typing <code> doc ptoClass</code> in the MATLAB Command Window.
+
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/ptoClass.png]]
+
