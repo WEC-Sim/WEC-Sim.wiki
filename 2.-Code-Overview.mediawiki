@@ -44,6 +44,30 @@ Note: By default, running the irregular wave (irregular and irregularImport), re
 The wave class (<code>waveClass</code>) contains all the information that defines the wave conditions for the time-domain simulation. The table below lists the types of wave environments that are currently supported by WEC-Sim. Typing the following command in the MATLAB Command Window provides more information on the wave class functionality, available wave parameters, and default values:
                   doc waveClass
 
+{| class="wikitable"
+|+Default files names and their locations
+|-
+! Option
+! Additional required inputs
+! Description
+|-
+| <code>waves.type =’noWave’</code>
+| waves.noWaveHydrodynamicCoeffT
+| Free decay test with constant hydrodynamic coefficients
+|-
+| waves.type =’noWaveCIC’
+| None
+| Free decay test with convolution integral
+|-
+| Hydrodynamic Data
+| <code><hydro-data name>.hd5</code>
+| hydroData
+|-
+| Geometry
+| <code><STL File Name>.stl</code>
+| geometry
+|}
+
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/waveClass.jpg]]
 
 ===noWave ===
