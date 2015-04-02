@@ -77,9 +77,9 @@ In the pre-processing step, users need to create the model geometry, calculate t
 * '''Run <code>bemio</code> to create WEC-Sim input hydrodynamic data file in HDF5 format:''' WEC-Sim will read the hydrodynamic data generated using a hydrodynamic model in HDF5 format (<code><hydro-data name>.hd5</code>). The boundary-element method input/output (<code>bemio</code>) was developed for this purpose. Currently, bemio accepts the hydrodynamic coefficients from WAMIT, NEMOH and AQWA. 
 
 Note: 
-* To ensure that WEC-Sim uses the correct hydrodynamic coefficients to model the WEC system, the hydrodynamic coefficients MUST be given at the center of gravity for each body. If WAMIT is used, the center of gravity for each body MUST be at the origin of the body coordinate system (XBODY) in WAMIT simulations. More details on WAMIT setup are given in the WAMIT User Manual<ref>wamit</ref>
+* To ensure that WEC-Sim uses the correct hydrodynamic coefficients to model the WEC system, the hydrodynamic coefficients MUST be given at the center of gravity for each body. If WAMIT is used, the center of gravity for each body MUST be at the origin of the body coordinate system (XBODY) in WAMIT simulations. More details on WAMIT setup are given in the WAMIT User Manual<ref>wamit</ref>.
 * Current version of WEC-Sim does not account for the multidirectional wave heading and WEC-Sim will use whatever (single) wave heading was modeled in the hydrodynamic model.
-* Users are also allowed to specify their own hydrodynamic coefficients by modifying an existing HDF5 file or create their own HDF5 file with customized hydrodynamic coefficients following HDF5 format used in <code>bemio</code>
+* Users are also allowed to specify their own hydrodynamic coefficients by modifying an existing HDF5 file or create their own HDF5 file with customized hydrodynamic coefficients following HDF5 format used in <code>bemio</code>.
 
 ====Step 2: Build Device Simulink/SimMechanics Model====
 Next, the user must build the device model using the Simulink/SimMechanics toolboxes and the WEC-Sim Library. Figure below shows an example of a a two-body point absorber modeled in Simulink/SimMechanics.
