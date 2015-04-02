@@ -72,7 +72,7 @@ As the second application of the WEC-Sim code, the oscillating surge WEC (OSWEC)
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_Geom.png]]
 
-[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_MassProps.jpg]]
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_MassProps.JPG]]
 
 ==3.2.2 Hydrodynamic Data Pre-Processing==
 
