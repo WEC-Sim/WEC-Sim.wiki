@@ -43,7 +43,11 @@ Note: By default, running the irregular wave (irregular and irregularImport), re
                  simu.ssCalc=1;
 
 ==2.3.2 waveClass ==
-The wave class (<code>waveClass</code>) contains all the information that defines the wave conditions for the time-domain simulation. The table below lists the types of wave environments that are currently supported by WEC-Sim. 
+The wave class (<code>waveClass</code>) contains all the information that defines the wave conditions for the time-domain simulation. Typing <code>doc waveClass</code> in the MATLAB Command Window provides more information on the wave class functionality, available wave parameters, and default values.
+
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/waveClass.png]]
+
+The table below lists the types of wave environments that are currently supported by WEC-Sim. 
 
 {| class="wikitable"
 |+List of supported wave environments
@@ -116,8 +120,7 @@ The user-defined wave spectrum must be defined with the wave frequency (Hz) in t
 
 Note: By default, the phase for irregular waves (irregular and irregularImport) is generated randomly. Users have the ability to seed the random phase by specifying the following in the WEC-Sim input file:
                  waves.randPreDefined=1;
-This gives the user an option to generate the same "random" wave time-series as needed (the default for random phase is <code>waves.randPreDefined=0</code>). Typing the following command in the MATLAB Command Window provides more information on the wave class functionality, available wave parameters, and default values:
-                  doc waveClass
+This gives the user an option to generate the same "random" wave time-series as needed (the default for random phase is <code>waves.randPreDefined=0</code>). 
 
 ==2.3.3 bodyClass ==
 The body class (<code>bodyClass</code>) contains the mass and hydrodynamic properties of each body that comprises the WEC being simulated. Each body must have an iteration of the body class initiated in the input file. It is recommended that body objects are named body(<#>). Each body object MUST be initiated by entering the following command in the WEC-Sim input file:
@@ -130,8 +133,9 @@ Users can specify the mass and hydrodynamic properties for each after the body o
                     body(<#>).cg
                     body(<#>).momOfInertia
 
-Users have the option of accepting the default values for the remaining body parameters, or specify their own values. The available wave parameters, and default values defined in the body class can be found by typing the following command in the MATLAB Command Window:
-                  doc bodyClass
+Users have the option of accepting the default values for the remaining body parameters, or specify their own values. The available wave parameters, and default values defined in the body class can be found by typing <code>doc bodyClass</code> in the MATLAB Command Window.
+
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/bodyClass.png]] 
 
 For example, the viscous drag can be specified by entering the (nondimensional) viscous drag coefficient and the characteristic area (in m^2) in vector format the WEC-Sim input file as follows:
                     body(<#>).cd= [0 0 1.3 0 0 0];
