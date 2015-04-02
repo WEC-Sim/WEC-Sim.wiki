@@ -39,6 +39,7 @@ The first step to initiate a WEC-Sim simulation is to create the Simulink model 
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_WECSim_GlobalRef.jpg]]
 
+<br>
 *Step 4: Use the <code>Floating constraint</code> block to connect the plate to the seabed. This is done because the RM3 is free to move relative to the global reference frame. Step 4 and 5 connections are shown in the figure below. 
 
 <br>
@@ -46,6 +47,7 @@ The first step to initiate a WEC-Sim simulation is to create the Simulink model 
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/RM3_WECSim.JPG]]
 
+<br>
 When setting up a WEC-Sim model, it is important to note the base and follower frames. For example, for the constraint between the plate and the reference frame should be the base because the plate moves relative to it.  Similarly, for the PTO between the float and the plate, the plate should be defined as the base and the float as the follower.
 
 ===Input File===
@@ -95,6 +97,7 @@ The first step to set up a WEC-Sim simulation is to populate the Simulink model 
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_WECSim_GlobalRef.jpg]]
 
+<br>
 *Step 4: Place a <code>Fixed constraint</code> block to connect the base to the seafloor. This is done because the OSWEC base is fixed relative to the global reference frame. Step 4 and 5 connections are shown in the figure below.
 
 <br>
@@ -102,6 +105,7 @@ The first step to set up a WEC-Sim simulation is to populate the Simulink model 
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_WECSim.JPG]]
 
+<br>
 When setting up a WEC-Sim model, it is important to note the base and follower frames. For example, for the constraint between the base and the seabed, the seabed should be defined as the base because it is the Global Reference Frame.
 
 ===OSWEC MATLAB Input File===
