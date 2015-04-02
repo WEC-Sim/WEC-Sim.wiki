@@ -59,13 +59,21 @@ The wave class (<code>waveClass</code>) contains all the information that define
 | None
 | Free decay test with convolution integral
 |-
-| Hydrodynamic Data
-| <code><hydro-data name>.hd5</code>
-| hydroData
+| waves.type =’regular’
+| waves.H; waves.T
+| Sinusoidal steady-state Reponse Scenario
 |-
-| Geometry
-| <code><STL File Name>.stl</code>
-| geometry
+| waves.type =’regularCIC’
+| waves.H; waves.T
+| Regular waves with convolution integral
+|-
+| waves.type =’irregular’
+| waves.H; waves.T; waves.spectrumType
+| Irregular waves with typical wave spectrum
+|-
+| waves.type =’irregularImport’
+| waves.spectrumDataFile
+| Irregular waves with user-defined wave spectrum
 |}
 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/waveClass.jpg]]
