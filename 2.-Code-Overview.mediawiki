@@ -58,7 +58,7 @@ The table below lists the types of wave environments that are currently supporte
 |-
 | waves.type =’noWave’
 | waves.noWaveHydrodynamicCoeffT
-| Free decay test with constant hydrodynamic coefficients
+|-Free decay test with constant hydrodynamic coefficients
 |-
 | waves.type =’noWaveCIC’
 | None
