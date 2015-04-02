@@ -73,7 +73,7 @@ The overview of the WEC-Sim work flow is shown in the figure below. We describe 
 In the pre-processing step, users need to create the model geometry, calculate the hydrodynamic coefficients and convert the hydrodynamic coefficients into HDF5 format for WEC-Sim read.
 
 * '''Creating the device geometry using a CAD model:''' Users need to create representations of the WEC bodies to generate mesh for their hydrodynamic model and also need to export a their CAD model in STL format, which are used to visualize the WEC bodies in the WEC-Sim/MATLAB graphical user interface.
-* Run the hydrodynamic model: WEC-Sim require pre-determined hydrodynamic coefficients. Typically, these hydrodynamic coefficients for each body of the WEC device are generated using a hydrodynamic model (e.g., WAMIT, NEMOH or AQWA).
+* '''Run the hydrodynamic model:''' WEC-Sim require pre-determined hydrodynamic coefficients. Typically, these hydrodynamic coefficients for each body of the WEC device are generated using a hydrodynamic model (e.g., WAMIT, NEMOH or AQWA).
 * '''Run <code>bemio</code> to create WEC-Sim input hydrodynamic data file in HDF5 format:''' WEC-Sim will read the hydrodynamic data generated using a hydrodynamic model in HDF5 format (<code><hydro-data name>.hd5</code>). The boundary-element method input/output (<code>bemio</code>) was developed for this purpose. Currently, bemio accepts the hydrodynamic coefficients from WAMIT, NEMOH and AQWA. 
 
 Note: 
