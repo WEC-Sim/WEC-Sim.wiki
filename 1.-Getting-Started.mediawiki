@@ -95,4 +95,4 @@ A WEC-Sim input file needs to be created in the case directory, and it MUST be n
 ====Step 4: Execute WEC-Sim====
 Finally, execute the simulation by running the wecSim command from the MATLAB Command Window. The wecSim command must be executed in the WEC-Sim case directory where the <code>wecSimInputFile.m</code> is located.
 
-Node: WEC-Sim simulations should always be executed from the MATLAB Command Window and not from the Simulink/SimMechanics model. This ensures that the correct variables are in the MATLAB workspace during simulation.
+Node: WEC-Sim simulations should always be executed from the MATLAB Command Window and NOT from the Simulink/SimMechanics model. This ensures that the correct variables are in the MATLAB workspace during simulation.
