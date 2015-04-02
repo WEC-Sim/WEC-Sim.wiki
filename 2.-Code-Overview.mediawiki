@@ -23,7 +23,7 @@ Within in the input file, users MUST specify body class (<code>bodyClass</code>)
 ==2.2.4 Constraint Class==
 WEC-Sim constraint blocks connect WEC bodies to on another other (and possibly to the seabed) by constraining DOFs. The properties of the constraint class (<code>constraintClass</code>) are defined in the <code>constraint</code> object. The parameters available for user specification are described in in Section 2.3.4.
 
-==2.2.4 PTO Class==
+==2.2.5 PTO Class==
 WEC-Sim Power Take-Off (PTO) blocks connect WEC bodies to one other (and possibly to the seabed) by constraining DOFs and applying linear damping and stiffness. The properties of the PTO class (<code>ptoClass</code>) are defined in the <code>pto</code> object. The parameters available for user specification are described in Section 2.3.5.
 
 =2.3 Input Parameters=
