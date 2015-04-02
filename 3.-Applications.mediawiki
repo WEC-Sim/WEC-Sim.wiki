@@ -98,10 +98,9 @@ The first step to set up a WEC-Sim simulation is to populate the Simulink model 
 <br>
 *Step 4: Place a <code>Fixed constraint</code> block to connect the base to the seafloor. This is done because the OSWEC base is fixed relative to the global reference frame. Step 4 and 5 connections are shown in the figure below.
 
-[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_WECSim.JPG]]
-
-<br>
 *Step 5: Place a <code>Rotational PTO</code> block to connect the base to the flap. This is done because the flap is restricted to pitch motion relative to the base.  For the OSWEC simulation, the <code>Rotational PTO</code> is used to model the WEC's PTO as a linear rotary damper. The input parameters are defined in the OSWEC MATLAB input file. 
+
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_WECSim.JPG]]
 
 When setting up a WEC-Sim model, it is important to note the base and follower frames. For example, for the constraint between the base and the seabed, the seabed should be defined as the base because it is the Global Reference Frame.
 
