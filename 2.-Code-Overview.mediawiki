@@ -34,7 +34,7 @@ All information required to run WEC-Sim simulations is contained within the simu
 The simulation class (<code>simulationClass</code>) contains the simulation parameters and solver settings needed to execute the WEC-Sim code. Users can set relevant simulation properties in the <code>wecSimInputFile.m</code>. Users MUST specify the name of the Simulink/SimMechanics WEC model, which can be set by entering the following command in the input file:
                  simu.simMechanicsFile=’<WEC Model Name>.slx’;
 The WEC-Sim code has default values defined for all the other simulation parameters. Available simulation parameters and the default values can be found by typing <code>doc simulationClass</code> in the MATLAB Command Window.
-                 
+
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/simuClass.png]]
 
 These default values can be overwritten by the user, as demonstrated in the [https://github.com/WEC-Sim/WEC-Sim/wiki/3.-Applications Applications Section]. For example, the end time of a simulation can be set by entering the following command:
