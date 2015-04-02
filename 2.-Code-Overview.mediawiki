@@ -92,8 +92,21 @@ The regular wave with convolution integral case (<code>waves.type=’regularCIC�
 ===irregular ===
 The irregular wave case (<code>waves.type=’irregular’</code>)is the wave type for irregular wave simulations using a given wave spectrum. Significant wave height (<code>wave.H</code>), peak period (<code>wave.T</code>) and wave spectrum type (<code>waves.spectrumtype</code>) need to be specified in the input file. The available spectral formulations are listed below.
 
-[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Code/spectrumType.jpg]]
-
+{| class="wikitable"
+|+WEC-Sim wave spectrum options (with waves.type=’irregular’)
+|-
+! Wave Spectrum Type
+! Input File Parameter
+|-
+| Pierson–Moskowitz
+| waves.spectrumType=’PM’
+|-
+| Bretschneider
+| waves.spectrumType=’BS’
+|-
+| JONSWAP
+| waves.spectrumType=’JS’
+|}
 ===irregularImport ===
 The irregular waves with user-defined spectrum case (<code>waves.type=’irregularImport’</code>) is the wave case for irregular wave simulations using user-defined wave spectrum (ex: from buoy data). Users need to specify the wave spectrum file name in WEC-Sim input file as follows:
                  waves.spectrumDataFile=’<wave spectrum file>.txt’;
