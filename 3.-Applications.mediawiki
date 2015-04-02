@@ -70,7 +70,7 @@ The input file in the RM3 example has three different wave examples: regular wav
 ==3.2.1 Geometry Definition==
 As the second application of the WEC-Sim code, the oscillating surge WEC (OSWEC) device. We selected the OSWEC because its design is fundamentally different from the RM3. This is critical because WECs span an extensive design space, and it is important to model devices in WEC-Sim that operate under different principles.  The OSWEC is fixed to the ground and has a flap that is connected through a hinge to the base that restricts the flap to pitch about the hinge. The full-scale dimensions of the OSWEC and the mass properties are shown in the figure and table below.
 
-[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_Geom.png]]
+[[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Applications/OSWEC_Geom.jpg]]
 
 ==3.2.2 Hydrodynamic Data Pre-Processing==
 
