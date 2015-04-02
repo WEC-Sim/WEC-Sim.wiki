@@ -70,7 +70,14 @@ The overview of the WEC-Sim work flow is shown in the figure below. We describe 
 [[https://github.com/WEC-Sim/WEC-Sim/blob/dev/documentation/wiki_images/Getting_Started/WECSimWorkflow.jpg|10px]]
 
 ====Step 1: Pre-Processing====
-Run WAMIT to generate the hydrodynamic coefficients for each body of the WEC device. WEC-Sim will read the WAMIT-generated hydrodynamic coefficients from the WAMIT out- put file (<code><wamit file name>.out</code>). To ensure that WEC-Sim uses the correct hydrodynamic coefficients to model the WEC system, the center of gravity for each body MUST be at the origin of the body coordinate system (XBODY) in WAMIT. Note that the current version of WEC-Sim does not account for the multidirectional wave heading and WEC-Sim will use whatever wave heading was modeled in WAMIT. More details on WAMIT setup are given in the WAMIT User Manual<ref>wamit</ref>.
+In the pre-processing step, users need to create the model geometry, calculate the hydrodynamic coefficients and convert the hydrodynamic coefficients into HDF5 format for WEC-Sim read.
+* Creating the device geometry using a CAD model: Users need to create representations of the WEC bodies to generate mesh for their hydrodynamic model and also need to export a their CAD model in STL format, which are used to visualize the WEC bodies in the WEC-Sim/MATLAB graphical user interface.
+
+* Run the hydrodynamic model: WEC-Sim require pre-determined hydrodynamic coefficients. Typically, these hydrodynamic coefficients for each body of the WEC device are generated using a hydrodynamic model (e.g., WAMIT, NEMOH or AQWA).
+
+
+
+WEC-Sim will read the WAMIT-generated hydrodynamic coefficients from the WAMIT out- put file (<code><wamit file name>.out</code>). To ensure that WEC-Sim uses the correct hydrodynamic coefficients to model the WEC system, the center of gravity for each body MUST be at the origin of the body coordinate system (XBODY) in WAMIT. Note that the current version of WEC-Sim does not account for the multidirectional wave heading and WEC-Sim will use whatever wave heading was modeled in WAMIT. More details on WAMIT setup are given in the WAMIT User Manual<ref>wamit</ref>.
 
 Next the user must create representations of the WEC bodies in the STL file format. The STL files are used to visualize the WEC bodies in the WEC-Sim/MATLAB graphical user interface.
 
