@@ -1,5 +1,7 @@
 The WEC-Sim source code is written in [http://www.mathworks.com/products/matlab/ MATLAB], and the BEM preprocessors are written in Python. Running the WEC-Sim code requires users to install MATLAB, the MATLAB toolboxes listed in the Table below, Python, and the WEC-Sim source code. WEC-Sim was developed in MATLAB R2014b; this is the version of MATLAB that is supported by WEC-Sim.
 
+The latest version of WEC-Sim uses a new hydrodynamic data format that allows users to input data from WAMIT, NEMOH, and AQWA. In order to write this data file, the user needs to install [https://github.com/WEC-Sim/bemio bemio].
+
 {| class="wikitable"
 |+MATLAB software required to run WEC-Sim
 |-
