@@ -1,0 +1,1 @@
+Please refer to [http://wec-sim.github.io/WEC-Sim/](http://wec-sim.github.io/WEC-Sim/) for documentation, tutorials, and more information about the WEC-Sim project.
